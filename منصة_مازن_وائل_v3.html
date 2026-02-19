@@ -1,0 +1,1900 @@
+<!DOCTYPE html>
+<!-- saved from url=(0177)file:///C:/Users/pc/Downloads/%D9%85%D9%86%D8%B5%D8%A9_%D9%85%D8%A7%D8%B2%D9%86_%D9%88%D8%A7%D8%A6%D9%84_%D8%AA%D8%A7%D9%84%D8%AA%D8%A9_%D8%AB%D8%A7%D9%86%D9%88%D9%8A%20(2).html -->
+<html lang="ar" dir="rtl"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منصة مازن وائل | تالتة ثانوي علمي علوم</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* =========================================================
+   تصميم منصة مازن وائل - تالتة ثانوي علمي علوم
+   تطوير وعمل: مازن وائل
+   ========================================================= */
+:root{
+  --bg:#0D0D14;--bg2:#141420;--bg3:#1C1C2E;--card:#181828;
+  --p:#7C6EFA;--p2:#9B8FFF;
+  --red:#FF4D6D;--green:#06D6A0;--yellow:#FFD166;--cyan:#4ECDC4;--pink:#FF6B9D;
+  --text:#F0F0FF;--text2:#8888AA;--border:rgba(124,110,250,0.18);
+  --r:16px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+body{overflow-x:hidden;}
+
+/* ── NOISE OVERLAY ── */
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity:.5;
+}
+/* ── GLOW BLOBS ── */
+.blob{position:fixed;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:0;}
+.blob1{width:400px;height:400px;top:-100px;right:-100px;background:rgba(124,110,250,.12);}
+.blob2{width:300px;height:300px;bottom:-50px;left:-80px;background:rgba(255,77,109,.08);}
+
+/* ── ALL CONTENT ABOVE BLOBS ── */
+#app{position:relative;z-index:1;}
+
+/* =========================================================
+   SCREENS
+   ========================================================= */
+.screen{display:none;min-height:100vh;}
+.screen.active{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem;}
+
+/* ── WELCOME ── */
+#s-welcome{background:transparent;}
+.w-emoji{font-size:5rem;animation:bob 3s ease-in-out infinite;display:block;text-align:center;margin-bottom:1rem;}
+@keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(-16px);}}
+.w-title{font-size:clamp(2rem,6vw,3.5rem);font-weight:900;text-align:center;
+  background:linear-gradient(135deg,var(--p),var(--pink),var(--cyan));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:.4rem;}
+.w-sub{color:var(--text2);text-align:center;font-size:1rem;margin-bottom:2.5rem;}
+.w-card{background:var(--bg2);border:1.5px solid var(--border);border-radius:24px;padding:2rem;width:100%;max-width:440px;}
+.field-label{font-size:.85rem;color:var(--text2);margin-bottom:.5rem;display:block;}
+.inp{width:100%;padding:.85rem 1.2rem;background:var(--bg3);border:2px solid var(--border);
+  border-radius:12px;color:var(--text);font-family:'Cairo',sans-serif;font-size:1rem;
+  outline:none;transition:.2s;text-align:right;margin-bottom:1.2rem;}
+.inp:focus{border-color:var(--p);box-shadow:0 0 0 3px rgba(124,110,250,.15);}
+.btn{width:100%;padding:1rem;border:none;border-radius:12px;font-family:'Cairo',sans-serif;
+  font-size:1.1rem;font-weight:700;cursor:pointer;transition:.2s;}
+.btn-grad{background:linear-gradient(135deg,var(--p),var(--pink));color:#fff;
+  box-shadow:0 6px 24px rgba(124,110,250,.4);}
+.btn-grad:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(124,110,250,.6);}
+.btn-grad:active{transform:translateY(0);}
+.btn-outline{background:transparent;border:1.5px solid var(--border);color:var(--text2);margin-top:.6rem;}
+.btn-outline:hover{border-color:var(--p);color:var(--p);}
+
+/* ── PLAN ── */
+#s-plan{background:transparent;}
+.plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;width:100%;max-width:440px;margin-bottom:1.5rem;}
+.plan-opt{padding:1.2rem;background:var(--bg2);border:2px solid var(--border);border-radius:16px;
+  cursor:pointer;text-align:center;transition:.2s;}
+.plan-opt:hover,.plan-opt.sel{border-color:var(--p);background:rgba(124,110,250,.12);transform:scale(1.03);}
+.plan-num{font-size:2.5rem;font-weight:900;color:var(--p);}
+.plan-lbl{font-size:.8rem;color:var(--text2);}
+.plan-tag{font-size:.8rem;color:var(--green);margin-top:.2rem;}
+
+/* =========================================================
+   MAIN APP
+   ========================================================= */
+#s-app{display:none;flex-direction:column;min-height:100vh;padding:0;}
+#s-app.active{display:flex;}
+
+/* ── TOPBAR ── */
+.topbar{
+  position:sticky;top:0;z-index:200;
+  background:rgba(13,13,20,.85);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  padding:.75rem 1.5rem;
+}
+.topbar-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;}
+.logo{font-size:1.1rem;font-weight:900;display:flex;align-items:center;gap:.5rem;white-space:nowrap;}
+.logo-name{color:var(--p);}
+.topbar-right{margin-right:auto;display:flex;align-items:center;gap:.6rem;}
+.pill{display:inline-flex;align-items:center;gap:.4rem;padding:.35rem .8rem;
+  border-radius:99px;font-size:.8rem;font-weight:700;border:1.5px solid;}
+.pill-days{border-color:var(--yellow);color:var(--yellow);}
+.pill-streak{border-color:var(--green);color:var(--green);}
+.tb-btn{background:transparent;border:1.5px solid var(--border);border-radius:10px;
+  color:var(--text2);padding:.4rem .7rem;cursor:pointer;font-size:.85rem;transition:.2s;font-family:'Cairo',sans-serif;}
+.tb-btn:hover{border-color:var(--p);color:var(--p);}
+
+/* ── XP BAR ROW ── */
+.xp-row{max-width:1100px;margin:0 auto;padding:.6rem 1.5rem;display:flex;align-items:center;gap:.8rem;}
+.xp-info{white-space:nowrap;font-size:.8rem;color:var(--yellow);font-weight:700;}
+.xp-track{flex:1;height:7px;background:var(--bg3);border-radius:99px;overflow:hidden;}
+.xp-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--yellow),var(--pink));transition:width .5s;}
+.lvl-badge{font-size:.8rem;font-weight:900;color:var(--text2);white-space:nowrap;}
+
+/* ── GLOBAL PROGRESS ── */
+.gpbar-wrap{max-width:1100px;margin:.5rem auto;padding:0 1.5rem;}
+.gp-top{display:flex;justify-content:space-between;margin-bottom:.4rem;font-size:.85rem;}
+.gp-pct{font-weight:900;font-size:1.1rem;color:var(--green);}
+.gp-track{height:12px;background:var(--bg3);border-radius:99px;overflow:hidden;border:1px solid var(--border);}
+.gp-fill{height:100%;background:linear-gradient(90deg,var(--p),var(--green));border-radius:99px;transition:width .6s cubic-bezier(.4,0,.2,1);}
+.gp-sub{font-size:.8rem;color:var(--text2);margin-top:.35rem;}
+
+/* ── GREETING ── */
+.greeting-bar{max-width:1100px;margin:.5rem auto;padding:.4rem 1.5rem;
+  font-size:.9rem;color:var(--text2);display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;}
+.greet-name{color:var(--p);font-weight:700;}
+
+/* ── TABS ── */
+.tabs-wrap{max-width:1100px;margin:0 auto;padding:1rem 1.5rem .5rem;display:flex;gap:.5rem;flex-wrap:wrap;}
+.tab{padding:.55rem 1.1rem;border-radius:10px;border:1.5px solid var(--border);
+  background:transparent;color:var(--text2);font-family:'Cairo',sans-serif;font-size:.9rem;cursor:pointer;transition:.2s;}
+.tab.on{background:var(--p);border-color:var(--p);color:#fff;font-weight:700;}
+.tab:hover:not(.on){border-color:var(--p);color:var(--p);}
+
+/* ── PANELS ── */
+.panels{max-width:1100px;margin:0 auto;padding:.5rem 1.5rem 4rem;}
+.panel{display:none;}
+.panel.on{display:block;}
+
+/* =========================================================
+   SUBJECT CARDS
+   ========================================================= */
+.scard{background:var(--card);border:1.5px solid var(--border);border-radius:20px;
+  margin-bottom:.9rem;overflow:hidden;transition:.2s;}
+.scard:hover{border-color:rgba(124,110,250,.35);}
+.scard-head{padding:1rem 1.3rem;display:flex;align-items:center;gap:.9rem;cursor:pointer;user-select:none;}
+.sicon{width:48px;height:48px;border-radius:13px;display:flex;align-items:center;justify-content:center;
+  font-size:1.5rem;flex-shrink:0;}
+.sinfo{flex:1;}
+.sname{font-size:1rem;font-weight:700;margin-bottom:.15rem;}
+.steacher{font-size:.78rem;color:var(--text2);}
+.sprogress{display:flex;align-items:center;gap:.7rem;flex-shrink:0;}
+.smbar{width:70px;height:7px;background:var(--bg3);border-radius:99px;overflow:hidden;}
+.smfill{height:100%;border-radius:99px;transition:width .4s;}
+.spct{font-size:.9rem;font-weight:700;width:36px;text-align:left;}
+.schev{color:var(--text2);font-size:1rem;transition:transform .3s;flex-shrink:0;}
+.scard.open .schev{transform:rotate(180deg);}
+
+.scard-body{display:none;border-top:1px solid var(--border);}
+.scard.open .scard-body{display:block;}
+
+/* ── PLAYLIST ITEM ── */
+.pl-item{padding:1rem 1.3rem;border-bottom:1px solid rgba(255,255,255,.04);}
+.pl-item:last-child{border-bottom:none;}
+.pl-head{display:flex;align-items:center;gap:.8rem;margin-bottom:.75rem;}
+.pl-icon{font-size:1.2rem;}
+.pl-title{font-size:.95rem;font-weight:700;flex:1;}
+.pl-link{display:inline-flex;align-items:center;gap:.4rem;padding:.35rem .8rem;
+  background:rgba(255,0,0,.12);color:#FF4444;border-radius:8px;text-decoration:none;
+  font-size:.8rem;font-weight:700;transition:.2s;white-space:nowrap;}
+.pl-link:hover{background:rgba(255,0,0,.25);}
+
+/* ── VIDEO COUNTER ── */
+.vcounter{background:var(--bg3);border-radius:12px;padding:.9rem 1.1rem;}
+.vc-row{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;}
+.vc-label{font-size:.85rem;color:var(--text2);white-space:nowrap;}
+.vc-total-wrap{display:flex;align-items:center;gap:.5rem;}
+.vc-total-label{font-size:.8rem;color:var(--text2);}
+.vc-total-inp{width:70px;padding:.35rem .6rem;background:var(--bg2);border:1.5px solid var(--border);
+  border-radius:8px;color:var(--text);font-family:'Cairo',sans-serif;font-size:.9rem;font-weight:700;
+  text-align:center;outline:none;transition:.2s;}
+.vc-total-inp:focus{border-color:var(--p);}
+.vc-done-wrap{display:flex;align-items:center;gap:.5rem;margin-right:auto;}
+.vc-done-label{font-size:.8rem;color:var(--text2);}
+.vc-stepper{display:flex;align-items:center;gap:.4rem;}
+.vc-btn{width:30px;height:30px;border:none;border-radius:8px;cursor:pointer;
+  font-size:1.1rem;font-weight:700;display:flex;align-items:center;justify-content:center;transition:.15s;}
+.vc-btn-minus{background:rgba(255,77,109,.15);color:var(--red);}
+.vc-btn-minus:hover{background:rgba(255,77,109,.3);}
+.vc-btn-plus{background:rgba(6,214,160,.15);color:var(--green);}
+.vc-btn-plus:hover{background:rgba(6,214,160,.3);}
+.vc-num{font-size:1.3rem;font-weight:900;min-width:40px;text-align:center;color:var(--text);}
+.vc-bar-wrap{width:100%;margin-top:.6rem;}
+.vc-bar-track{height:8px;background:var(--bg);border-radius:99px;overflow:hidden;margin-bottom:.35rem;}
+.vc-bar-fill{height:100%;border-radius:99px;transition:width .3s;}
+.vc-bar-info{display:flex;justify-content:space-between;font-size:.78rem;color:var(--text2);}
+.vc-bar-info .vc-pct{font-weight:700;}
+.done-check{width:28px;height:28px;border-radius:8px;border:2px solid var(--border);
+  background:transparent;display:flex;align-items:center;justify-content:center;
+  font-size:.85rem;color:transparent;cursor:pointer;transition:.15s;flex-shrink:0;}
+.done-check.on{background:var(--green);border-color:var(--green);color:#fff;}
+
+/* =========================================================
+   DAILY TAB
+   ========================================================= */
+.daily-hero{background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:1.3rem;margin-bottom:1rem;}
+.daily-stats{display:flex;gap:1.2rem;flex-wrap:wrap;margin-bottom:1rem;}
+.dstat{text-align:center;}
+.dstat-val{font-size:2rem;font-weight:900;color:var(--p);}
+.dstat-lbl{font-size:.75rem;color:var(--text2);}
+.task-list{list-style:none;display:flex;flex-direction:column;gap:.5rem;}
+.task-item{display:flex;align-items:center;gap:.8rem;padding:.75rem 1rem;
+  background:var(--bg3);border-radius:12px;font-size:.9rem;}
+.task-item a{color:var(--red);text-decoration:none;font-size:.8rem;
+  padding:.3rem .7rem;border-radius:7px;background:rgba(255,0,0,.1);transition:.2s;white-space:nowrap;}
+.task-item a:hover{background:rgba(255,0,0,.22);}
+
+/* =========================================================
+   BADGES TAB
+   ========================================================= */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.8rem;margin-bottom:1.5rem;}
+.sstat{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:1.1rem;text-align:center;}
+.sstat-val{font-size:1.9rem;font-weight:900;}
+.sstat-lbl{font-size:.78rem;color:var(--text2);margin-top:.2rem;}
+.badges-grid{display:flex;flex-wrap:wrap;gap:.7rem;margin-bottom:1.5rem;}
+.badge-chip{display:flex;align-items:center;gap:.5rem;padding:.55rem 1.1rem;
+  border-radius:99px;border:1.5px solid;font-size:.85rem;font-weight:700;transition:.3s;}
+.badge-chip.locked{opacity:.28;filter:grayscale(1);}
+.badge-chip.popped{animation:pop .5s ease;}
+@keyframes pop{0%{transform:scale(.4);opacity:0;}70%{transform:scale(1.2);}100%{transform:scale(1);opacity:1;}}
+
+.milestone-list{display:flex;flex-direction:column;gap:.5rem;}
+.ms-row{display:flex;align-items:center;gap:.7rem;}
+.ms-dot{width:13px;height:13px;border-radius:50%;background:var(--bg3);border:2px solid var(--border);flex-shrink:0;transition:.3s;}
+.ms-dot.hit{background:var(--green);border-color:var(--green);box-shadow:0 0 8px var(--green);}
+.ms-txt{font-size:.88rem;color:var(--text2);}
+.ms-txt.hit{color:var(--green);}
+
+/* =========================================================
+   SETTINGS TAB
+   ========================================================= */
+.settings-block{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:1.3rem;margin-bottom:.9rem;}
+.settings-block h3{font-size:.95rem;font-weight:700;color:var(--text2);margin-bottom:.9rem;}
+.row-btns{display:flex;gap:.6rem;flex-wrap:wrap;}
+.sbtn{padding:.5rem 1.1rem;border-radius:10px;border:1.5px solid var(--border);
+  background:transparent;color:var(--text2);font-family:'Cairo',sans-serif;font-size:.85rem;cursor:pointer;transition:.2s;}
+.sbtn:hover{border-color:var(--p);color:var(--p);}
+.sbtn-danger{border-color:rgba(255,77,109,.4);color:var(--red);}
+.sbtn-danger:hover{border-color:var(--red);background:rgba(255,77,109,.08);}
+.credit-box{font-size:.85rem;color:var(--text2);line-height:1.7;}
+.credit-box strong{color:var(--p);}
+
+/* =========================================================
+   TOAST & CONFETTI
+   ========================================================= */
+.toasts{position:fixed;bottom:1.5rem;left:1.5rem;z-index:999;display:flex;flex-direction:column-reverse;gap:.6rem;}
+.toast{padding:.9rem 1.3rem;background:var(--bg2);border:1.5px solid var(--p);border-radius:14px;
+  max-width:300px;font-size:.9rem;display:flex;align-items:center;gap:.7rem;
+  box-shadow:0 8px 30px rgba(0,0,0,.5);animation:tin .35s ease;}
+@keyframes tin{from{transform:translateX(-60px);opacity:0;}to{transform:translateX(0);opacity:1;}}
+.toast.out{animation:tout .35s ease forwards;}
+@keyframes tout{to{transform:translateX(-60px);opacity:0;}}
+.t-ico{font-size:1.4rem;}
+.conf{position:fixed;pointer-events:none;z-index:9999;width:9px;height:9px;border-radius:2px;
+  animation:cffall 2.2s ease-in forwards;}
+@keyframes cffall{to{transform:translateY(105vh) rotate(720deg);opacity:0;}}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media(max-width:600px){
+  .topbar-inner{gap:.4rem;}
+  .sprogress{display:none;}
+  .plan-grid{grid-template-columns:1fr 1fr;}
+  .daily-stats{gap:.8rem;}
+  .vc-done-wrap{margin-right:0;width:100%;}
+}
+</style>
+</head>
+<body>
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+<div id="app">
+
+<!-- ============================================================
+     SCREEN: WELCOME
+     ============================================================ -->
+<div class="screen" id="s-welcome">
+  <span class="w-emoji">🎓</span>
+  <div class="w-title">منصة مازن وائل</div>
+  <div class="w-sub">تالتة ثانوي · علمي علوم · كل المواد في مكان واحد</div>
+  <div class="w-card">
+    <label class="field-label">اسمك الكامل</label>
+    <input class="inp" id="inp-name" type="text" placeholder="مثال: مازن وائل" maxlength="40" autocomplete="off">
+    <button class="btn btn-grad" onclick="goToPlan()">
+      هيا نبدأ <i class="fas fa-arrow-left" style="margin-right:6px"></i>
+    </button>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN: PLAN
+     ============================================================ -->
+<div class="screen" id="s-plan" style="text-align:center;">
+  <div style="font-size:2rem;margin-bottom:.5rem;">🗓️</div>
+  <div class="w-title" style="font-size:clamp(1.6rem,4vw,2.4rem);margin-bottom:.3rem;">اختار خطتك</div>
+  <div class="w-sub">هنحسب لك المطلوب منك كل يوم عشان تخلص في الميعاد</div>
+  <div class="plan-grid">
+    <div class="plan-opt" onclick="pickPlan(30,this)"><div class="plan-num">30</div><div class="plan-lbl">يوم</div><div class="plan-tag">⚡ سريع</div></div>
+    <div class="plan-opt" onclick="pickPlan(40,this)"><div class="plan-num">40</div><div class="plan-lbl">يوم</div><div class="plan-tag">🔥 مكثف</div></div>
+    <div class="plan-opt" onclick="pickPlan(50,this)"><div class="plan-num">50</div><div class="plan-lbl">يوم</div><div class="plan-tag">✅ معتدل</div></div>
+    <div class="plan-opt" onclick="pickPlan(60,this)"><div class="plan-num">60</div><div class="plan-lbl">يوم</div><div class="plan-tag">😌 مريح</div></div>
+  </div>
+  <div style="max-width:440px;width:100%;">
+    <button class="btn btn-grad" onclick="confirmPlan()">ابدأ رحلتي 🚀</button>
+    <button class="btn btn-outline" onclick="goScreen(&#39;s-welcome&#39;)">رجوع</button>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCREEN: APP
+     ============================================================ -->
+<div class="screen active" id="s-app">
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="logo">🎓 <span class="logo-name" id="topbar-name">مازن</span></div>
+      <div class="topbar-right">
+        <span class="pill pill-days" id="pill-days"><i class="fas fa-clock"></i> 30 يوم متبقي</span>
+        <span class="pill pill-streak" id="pill-streak"><i class="fas fa-fire"></i> 1 يوم</span>
+        <button class="tb-btn" onclick="switchTab(&#39;settings&#39;)"><i class="fas fa-cog"></i></button>
+      </div>
+    </div>
+  </div>
+  <!-- XP BAR -->
+  <div class="xp-row">
+    <span class="xp-info">⭐ <span id="xp-val">0</span> XP</span>
+    <div class="xp-track"><div class="xp-fill" id="xp-fill" style="width:0%"></div></div>
+    <span class="lvl-badge">Lv.<span id="xp-lvl">1</span></span>
+  </div>
+  <!-- GLOBAL PROGRESS -->
+  <div class="gpbar-wrap">
+    <div class="gp-top">
+      <span id="gp-label" style="color:var(--text2);font-size:.85rem;">التقدم الكلي</span>
+      <span class="gp-pct" id="gp-pct">0%</span>
+    </div>
+    <div class="gp-track"><div class="gp-fill" id="gp-fill" style="width:0%"></div></div>
+    <div class="gp-sub" id="gp-sub">0 فيديو مكتمل من أصل 184</div>
+  </div>
+  <!-- GREETING -->
+  <div class="greeting-bar">
+    <span>👋 أهلًا <span class="greet-name" id="greet-name">مازن وائل</span>!</span>
+    <span id="daily-msg" style="color:var(--text2);font-size:.85rem;">· إنت أقوى من الكسل! يلا 🚀</span>
+  </div>
+  <!-- TABS -->
+  <div class="tabs-wrap">
+    <button class="tab on" onclick="switchTab(&#39;subjects&#39;)">📚 المواد</button>
+    <button class="tab" onclick="switchTab(&#39;daily&#39;)">📅 مهامي</button>
+    <button class="tab" onclick="switchTab(&#39;badges&#39;)">🏆 إنجازاتي</button>
+    <button class="tab" onclick="switchTab(&#39;settings&#39;)">⚙️ إعدادات</button>
+  </div>
+  <!-- PANELS -->
+  <div class="panels">
+
+    <!-- SUBJECTS PANEL -->
+    <div class="panel on" id="panel-subjects"><div class="scard open" id="scard-physics">
+      <div class="scard-head" onclick="toggleCard(&#39;physics&#39;)">
+        <div class="sicon" style="background:rgba(124,110,250,0.15)">⚛️</div>
+        <div class="sinfo">
+          <div class="sname">الفيزياء</div>
+          <div class="steacher">👨‍🏫 محمود مجدي</div>
+        </div>
+        <div class="sprogress">
+          <div class="smbar"><div class="smfill" id="smf-physics" style="width:0%;background:#7C6EFA"></div></div>
+          <div class="spct" id="spct-physics" style="color:#7C6EFA">0%</div>
+        </div>
+        <div class="schev"><i class="fas fa-chevron-down"></i></div>
+      </div>
+      <div class="scard-body">
+        
+  <div class="pl-item" id="pli-ph1">
+    <div class="pl-head">
+      <div class="pl-icon">📋</div>
+      <div class="pl-title">الفصل الأول</div>
+      <a class="pl-link" href="https://youtube.com/playlist?list=PLw_H0am4jYE5nU__ftlW5Ye4E8t3dQ8qp&amp;si=spNjPZX6PrtqFNP3" target="_blank" rel="noopener">
+        <i class="fab fa-youtube"></i> فتح Playlist
+      </a>
+    </div>
+    <div class="vcounter">
+      <div class="vc-row">
+        <div class="vc-total-wrap">
+          <span class="vc-total-label">إجمالي الفيديوهات:</span>
+          <input class="vc-total-inp" id="vct-ph1" type="number" min="1" max="500" value="9" onchange="setTotal(&#39;ph1&#39;,parseInt(this.value)||1)" title="اكتب عدد الفيديوهات في الـ Playlist">
+        </div>
+        <div class="vc-done-wrap">
+          <span class="vc-done-label">شاهدت:</span>
+          <div class="vc-stepper">
+            <button class="vc-btn vc-btn-minus" onclick="setDone(&#39;ph1&#39;,0-1)">−</button>
+            <span class="vc-num" id="vcn-ph1">0</span>
+            <button class="vc-btn vc-btn-plus" onclick="setDone(&#39;ph1&#39;,0+1)">+</button>
+          </div>
+          <span style="font-size:.85rem;color:var(--text2);">/ <span id="vct2-ph1">9</span></span>
+        </div>
+        <div class="done-check " id="dchk-ph1" onclick="toggleDone(&#39;ph1&#39;)" title="خلص الـ Playlist كلها">
+          <i class="fas fa-check"></i>
+        </div>
+      </div>
+      <div class="vc-bar-wrap">
+        <div class="vc-bar-track">
+          <div class="vc-bar-fill" id="vcbf-ph1" style="width:0%;background:#7C6EFA"></div>
+        </div>
+        <div class="vc-bar-info">
+          <span>0</span>
+          <span class="vc-pct" id="vcpct-ph1" style="color:#7C6EFA">0%</span>
+          <span id="vctot-ph1">9</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pl-item" id="pli-ph2">
+    <div class="pl-head">
+      <div class="pl-icon">📋</div>
+      <div class="pl-title">الفصل الثاني</div>
+      <a class="pl-link" href="https://youtube.com/playlist?list=PLWmi15ZJnfppxTnqTOWV6NRlstYyAmIAN&amp;si=mcexajG0ykJ3qsmV" target="_blank" rel="noopener">
+        <i class="fab fa-youtube"></i> فتح Playlist
+      </a>
+    </div>
+    <div class="vcounter">
+      <div class="vc-row">
+        <div class="vc-total-wrap">
+          <span class="vc-total-label">إجمالي الفيديوهات:</span>
+          <input class="vc-total-inp" id="vct-ph2" type="number" min="1" max="500" value="7" onchange="setTotal(&#39;ph2&#39;,parseInt(this.value)||1)" title="اكتب عدد الفيديوهات في الـ Playlist">
+        </div>
+        <div class="vc-done-wrap">
+          <span class="vc-done-label">شاهدت:</span>
+          <div class="vc-stepper">
+            <button class="vc-btn vc-btn-minus" onclick="setDone(&#39;ph2&#39;,0-1)">−</button>
+            <span class="vc-num" id="vcn-ph2">0</span>
+            <button class="vc-btn vc-btn-plus" onclick="setDone(&#39;ph2&#39;,0+1)">+</button>
+          </div>
+          <span style="font-size:.85rem;color:var(--text2);">/ <span id="vct2-ph2">7</span></span>
+        </div>
+        <div class="done-check " id="dchk-ph2" onclick="toggleDone(&#39;ph2&#39;)" title="خلص الـ Playlist كلها">
+          <i class="fas fa-check"></i>
+        </div>
+      </div>
+      <div class="vc-bar-wrap">
+        <div class="vc-bar-track">
+          <div class="vc-bar-fill" id="vcbf-ph2" style="width:0%;background:#7C6EFA"></div>
+        </div>
+        <div class="vc-bar-info">
+          <span>0</span>
+          <span class="vc-pct" id="vcpct-ph2" style="color:#7C6EFA">0%</span>
+          <span id="vctot-ph2">7</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pl-item" id="pli-ph3">
+    <div class="pl-head">
+      <div class="pl-icon">📋</div>
+      <div class="pl-title">الفصل الثالث</div>
+      <a class="pl-link" href="https://youtube.com/playlist?list=PLWmi15ZJnfpoD2ziiLwNgRxyGdIW-fBxs&amp;si=CKtDAoAx9hjGoqBU" target="_blank" rel="noopener">
+        <i class="fab fa-youtube"></i> فتح Playlist
+      </a>
+    </div>
+    <div class="vcounter">
+      <div class="vc-row">
+        <div class="vc-total-wrap">
+          <span class="vc-total-label">إجمالي الفيديوهات:</span>
+          <input class="vc-total-inp" id="vct-ph3" type="number" min="1" max="500" value="6" onchange="setTotal(&#39;ph3&#39;,parseInt(this.value)||1)" title="اكتب عدد الفيديوهات في الـ Playlist">
+        </div>
+        <div class="vc-done-wrap">
+          <span class="vc-done-label">شاهدت:</span>
+          <div class="vc-stepper">
+            <button class="vc-btn vc-btn-minus" onclick="setDone(&#39;ph3&#39;,0-1)">−</button>
+            <span class="vc-num" id="vcn-ph3">0</span>
+            <button class="vc-btn vc-btn-plus" onclick="setDone(&#39;ph3&#39;,0+1)">+</button>
+          </div>
+          <span style="font-size:.85rem;color:var(--text2);">/ <span id="vct2-ph3">6</span></span>
+        </div>
+        <div class="done-check " id="dchk-ph3" onclick="toggleDone(&#39;ph3&#39;)" title="خلص الـ Playlist كلها">
+          <i class="fas fa-check"></i>
+        </div>
+      </div>
+      <div class="vc-bar-wrap">
+        <div class="vc-bar-track">
+          <div class="vc-bar-fill" id="vcbf-ph3" style="width:0%;background:#7C6EFA"></div>
+        </div>
+        <div class="vc-bar-info">
+          <span>0</span>
+          <span class="vc-pct" id="vcpct-ph3" style="color:#7C6EFA">0%</span>
+          <span id="vctot-ph3">6</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pl-item" id="pli-ph4">
+    <div class="pl-head">
+      <div class="pl-icon">📋</div>
+      <div class="pl-title">الفصل الرابع</div>
+      <a class="pl-link" href="https://youtube.com/playlist?list=PLWmi15ZJnfpp3HwpXFJMaYfoLEK4KsXVn&amp;si=AzBpwiqZehYTflNG" target="_blank" rel="noopener">
+        <i class="fab fa-youtube"></i> فتح Playlist
+      </a>
+    </div>
+    <div class="vcounter">
+      <div class="vc-row">
+        <div class="vc-total-wrap">
+          <span class="vc-total-label">إجمالي الفيديوهات:</span>
+          <input class="vc-total-inp" id="vct-ph4" type="number" min="1" max="500" value="3" onchange="setTotal(&#39;ph4&#39;,parseInt(this.value)||1)" title="اكتب عدد الفيديوهات في الـ Playlist">
+        </div>
+        <div class="vc-done-wrap">
+          <span class="vc-done-label">شاهدت:</span>
+          <div class="vc-stepper">
+            <button class="vc-btn vc-btn-minus" onclick="setDone(&#39;ph4&#39;,0-1)">−</button>
+            <span class="vc-num" id="vcn-ph4">0</span>
+            <button class="vc-btn vc-btn-plus" onclick="setDone(&#39;ph4&#39;,0+1)">+</button>
+          </div>
+          <span style="font-size:.85rem;color:var(--text2);">/ <span id="vct2-ph4">3</span></span>
+        </div>
+        <div class="done-check " id="dchk-ph4" onclick="toggleDone(&#39;ph4&#39;)" title="خلص الـ Playlist كلها">
+          <i class="fas fa-check"></i>
+        </div>
+      </div>
+      <div class="vc-bar-wrap">
+        <div class="vc-bar-track">
+          <div class="vc-bar-fill" id="vcbf-ph4" style="width:0%;background:#7C6EFA"></div>
+        </div>
+        <div class="vc-bar-info">
+          <span>0</span>
+          <span class="vc-pct" id="vcpct-ph4" style="color:#7C6EFA">0%</span>
+          <span id="vctot-ph4">3</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pl-item" id="pli-ph5">
+    <div class="pl-head">
+      <div class="pl-icon">📋</div>
+      <div class="pl-title">الفصل الخامس</div>
+      <a class="pl-link" href="https://youtube.com/playlist?list=PLWmi15ZJnfpqyAyc2gtE6F7Gw4FVZPLIp&amp;si=6vS0J4ZlheopaayE" target="_blank" rel="noopener">
+        <i class="fab fa-youtube"></i> فتح Playlist
+      </a>
+    </div>
+    <div class="vcounter">
+      <div class="vc-row">
+        <div class="vc-total-wrap">
+          <span class="vc-total-label">إجمالي الفيديوهات:</span>
+          <input class="vc-total-inp" id="vct-ph5" type="number" min="1" max="500" value="3" onchange="setTotal(&#39;ph5&#39;,parseInt(this.value)||1)" title="اكتب عدد الفيديوهات في الـ Playlist">
+        </div>
+        <div class="vc-done-wrap">
+          <span class="vc-done-label">شاهدت:</span>
+          <div class="vc-stepper">
+            <button class="vc-btn vc-btn-minus" onclick="setDone(&#39;ph5&#39;,0-1)">−</button>
+            <span class="vc-num" id="vcn-ph5">0</span>
+            <button class="vc-btn vc-btn-plus" onclick="setDone(&#39;ph5&#39;,0+1)">+</button>
+          </div>
+          <span style="font-size:.85rem;color:var(--text2);">/ <span id="vct2-ph5">3</span></span>
+        </div>
+        <div class="done-check " id="dchk-ph5" onclick="toggleDone(&#39;ph5&#39;)" title="خلص الـ Playlist كلها">
+          <i class="fas fa-check"></i>
+        </div>
+      </div>
+      <div class="vc-bar-wrap">
+        <div class="vc-bar-track">
+          <div class="vc-bar-fill" id="vcbf-ph5" style="width:0%;background:#7C6EFA"></div>
+        </div>
+        <div class="vc-bar-info">
+          <span>0</span>
+          <span class="vc-pct" id="vcpct-ph5" style="color:#7C6EFA">0%</span>
+          <span id="vctot-ph5">3</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pl-item" id="pli-ph6">
+    <div class="pl-head">
+      <div class="pl-icon">📋</div>
+      <div class="pl-title">الفصل السادس</div>
+      <a class="pl-link" href="https://youtube.com/playlist?list=PLWmi15ZJnfpqKYPkEIW6ynL-9YDS2mDxz&amp;si=QpF91Zu2R_BQt_Kn" target="_blank" rel="noopener">
+        <i class="fab fa-youtube"></i> فتح Playlist
+      </a>
+    </div>
+    <div class="vcounter">
+      <div class="vc-row">
+        <div class="vc-total-wrap">
+          <span class="vc-total-label">إجمالي الفيديوهات:</span>
+          <input class="vc-total-inp" id="vct-ph6" type="number" min="1" max="500" value="2" onchange="setTotal(&#39;ph6&#39;,parseInt(this.value)||1)" title="اكتب عدد الفيديوهات في الـ Playlist">
+        </div>
+        <div class="vc-done-wrap">
+          <span class="vc-done-label">شاهدت:</span>
+          <div class="vc-stepper">
+            <button class="vc-btn vc-btn-minus" onclick="setDone(&#39;ph6&#39;,0-1)">−</button>
+            <span class="vc-num" id="vcn-ph6">0</span>
+            <button class="vc-btn vc-btn-plus" onclick="setDone(&#39;ph6&#39;,0+1)">+</button>
+          </div>
+          <span style="font-size:.85rem;color:var(--text2);">/ <span id="vct2-ph6">2</span></span>
+        </div>
+        <div class="done-check " id="dchk-ph6" onclick="toggleDone(&#39;ph6&#39;)" title="خلص الـ Playlist كلها">
+          <i class="fas fa-check"></i>
+        </div>
+      </div>
+      <div class="vc-bar-wrap">
+        <div class="vc-bar-track">
+          <div class="vc-bar-fill" id="vcbf-ph6" style="width:0%;background:#7C6EFA"></div>
+        </div>
+        <div class="vc-bar-info">
+          <span>0</span>
+          <span class="vc-pct" id="vcpct-ph6" style="color:#7C6EFA">0%</span>
+          <span id="vctot-ph6">2</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pl-item" id="pli-ph7">
+    <div class="pl-head">
+      <div class="pl-icon">📋</div>
+      <div class="pl-title">الفصل السابع</div>
+      <a class="pl-link" href="https://youtu.be/Oh7kMch7MTs?si=rjKua1Pa0i15WIWW" target="_blank" rel="noopener">
+        <i class="fab fa-youtube"></i> فتح Playlist
+      </a>
+    </div>
+    <div class="vcounter">
+      <div class="vc-row">
+        <div class="vc-total-wrap">
+          <span class="vc-total-label">إجمالي الفيديوهات:</span>
+          <input class="vc-total-inp" id="vct-ph7" type="number" min="1" max="500" value="1" onchange="setTotal(&#39;ph7&#39;,parseInt(this.value)||1)" title="اكتب عدد الفيديوهات في الـ Playlist">
+        </div>
+        <div class="vc-done-wrap">
+          <span class="vc-done-label">شاهدت:</span>
+          <div class="vc-stepper">
+            <button class="vc-btn vc-btn-minus" onclick="setDone(&#39;ph7&#39;,0-1)">−</button>
+            <span class="vc-num" id="vcn-ph7">0</span>
+            <button class="vc-btn vc-btn-plus" onclick="setDone(&#39;ph7&#39;,0+1)">+</button>
+          </div>
+          <span style="font-size:.85rem;color:var(--text2);">/ <span id="vct2-ph7">1</span></span>
+        </div>
+        <div class="done-check " id="dchk-ph7" onclick="toggleDone(&#39;ph7&#39;)" title="خلص الـ Playlist كلها">
+          <i class="fas fa-check"></i>
+        </div>
+      </div>
+      <div class="vc-bar-wrap">
+        <div class="vc-bar-track">
+          <div class="vc-bar-fill" id="vcbf-ph7" style="width:0%;background:#7C6EFA"></div>
+        </div>
+        <div class="vc-bar-info">
+          <span>0</span>
+          <span class="vc-pct" id="vcpct-ph7" style="color:#7C6EFA">0%</span>
+          <span id="vctot-ph7">1</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pl-item" id="pli-ph8">
+    <div class="pl-head">
+      <div class="pl-icon">📋</div>
+      <div class="pl-title">الفصل الثامن</div>
+      <a class="pl-link" href="https://youtube.com/playlist?list=PLT0Ufn7ae5RzIvk_hnTU4NsM6w7VE9v3W&amp;si=k3DBWnIJVvIJGjrE" target="_blank" rel="noopener">
+        <i class="fab fa-youtube"></i> فتح Playlist
+      </a>
+    </div>
+    <div class="vcounter">
+      <div class="vc-row">
+        <div class="vc-total-wrap">
+          <span class="vc-total-label">إجمالي الفيديوهات:</span>
+          <input class="vc-total-inp" id="vct-ph8" type="number" min="1" max="500" value="3" onchange="setTotal(&#39;ph8&#39;,parseInt(this.value)||1)" title="اكتب عدد الفيديوهات في الـ Playlist">
+        </div>
+        <div class="vc-done-wrap">
+          <span class="vc-done-label">شاهدت:</span>
+          <div class="vc-stepper">
+            <button class="vc-btn vc-btn-minus" onclick="setDone(&#39;ph8&#39;,0-1)">−</button>
+            <span class="vc-num" id="vcn-ph8">0</span>
+            <button class="vc-btn vc-btn-plus" onclick="setDone(&#39;ph8&#39;,0+1)">+</button>
+          </div>
+          <span style="font-size:.85rem;color:var(--text2);">/ <span id="vct2-ph8">3</span></span>
+        </div>
+        <div class="done-check " id="dchk-ph8" onclick="toggleDone(&#39;ph8&#39;)" title="خلص الـ Playlist كلها">
+          <i class="fas fa-check"></i>
+        </div>
+      </div>
+      <div class="vc-bar-wrap">
+        <div class="vc-bar-track">
+          <div class="vc-bar-fill" id="vcbf-ph8" style="width:0%;background:#7C6EFA"></div>
+        </div>
+        <div class="vc-bar-info">
+          <span>0</span>
+          <span class="vc-pct" id="vcpct-ph8" style="color:#7C6EFA">0%</span>
+          <span id="vctot-ph8">3</span>
+        </div>
+      </div>
+    </div>
+  </div>
+      </div>
+    </div><div class="scard" id="scard-chemistry">
+      <div class="scard-head" onclick="toggleCard(&#39;chemistry&#39;)">
+        <div class="sicon" style="background:rgba(255,77,109,0.13)">🧪</div>
+        <div class="sinfo">
+          <div class="sname">الكيمياء</div>
+          <div class="steacher">👨‍🏫 خالد صقر</div>
+        </div>
+        <div class="sprogress">
+          <div class="smbar"><div class="smfill" id="smf-chemistry" style="width:0%;background:#FF4D6D"></div></div>
+          <div class="spct" id="spct-chemistry" style="color:#FF4D6D">0%</div>
+        </div>
+        <div class="schev"><i class="fas fa-chevron-down"></i></div>
+      </div>
+      <div class="scard-body">
+        
+  <div class="pl-item" id="pli-ch1">
+    <div class="pl-head">
+      <div class="pl-icon">📋</div>
+      <div class="pl-title">الباب الأول</div>
+      <a class="pl-link" href="https://youtube.com/playlist?list=PLHWmdkzUrAkiYstlJ4YoCSj_Ra8DNp8CR&amp;si=0nYgiiaU0gEbZG9G" target="_blank" rel="noopener">
+        <i class="fab fa-youtube"></i> فتح Playlist
+      </a>
+    </div>
+    <div class="vcounter">
+      <div class="vc-row">
+        <div class="vc-total-wrap">
+          <span class="vc-total-label">إجمالي الفيديوهات:</span>
+          <input class="vc-total-inp" id="vct-ch1" type="number" min="1" max="500" value="6" onchange="setTotal(&#39;ch1&#39;,parseInt(this.value)||1)" title="اكتب عدد الفيديوهات في الـ Playlist">
+        </div>
+        <div class="vc-done-wrap">
+          <span class="vc-done-label">شاهدت:</span>
+          <div class="vc-stepper">
+            <button class="vc-btn vc-btn-minus" onclick="setDone(&#39;ch1&#39;,0-1)">−</button>
+            <span class="vc-num" id="vcn-ch1">0</span>
+            <button class="vc-btn vc-btn-plus" onclick="setDone(&#39;ch1&#39;,0+1)">+</button>
+          </div>
+          <span style="font-size:.85rem;color:var(--text2);">/ <span id="vct2-ch1">6</span></span>
+        </div>
+        <div class="done-check " id="dchk-ch1" onclick="toggleDone(&#39;ch1&#39;)" title="خلص الـ Playlist كلها">
+          <i class="fas fa-check"></i>
+        </div>
+      </div>
+      <div class="vc-bar-wrap">
+        <div class="vc-bar-track">
+          <div class="vc-bar-fill" id="vcbf-ch1" style="width:0%;background:#FF4D6D"></div>
+        </div>
+        <div class="vc-bar-info">
+          <span>0</span>
+          <span class="vc-pct" id="vcpct-ch1" style="color:#FF4D6D">0%</span>
+          <span id="vctot-ch1">6</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pl-item" id="pli-ch2">
+    <div class="pl-head">
+      <div class="pl-icon">📋</div>
+      <div class="pl-title">الباب الثاني</div>
+      <a class="pl-link" href="https://youtube.com/playlist?list=PLc-mYJSeHfxDBMAB2OcVOj8TwU7iwxqEz&amp;si=j78MrV2zi7jpOr0I" target="_blank" rel="noopener">
+        <i class="fab fa-youtube"></i> فتح Playlist
+      </a>
+    </div>
+    <div class="vcounter">
+      <div class="vc-row">
+        <div class="vc-total-wrap">
+          <span class="vc-total-label">إجمالي الفيديوهات:</span>
+          <input class="vc-total-inp" id="vct-ch2" type="number" min="1" max="500" value="6" onchange="setTotal(&#39;ch2&#39;,parseInt(this.value)||1)" title="اكتب عدد الفيديوهات في الـ Playlist">
+        </div>
+        <div class="vc-done-wrap">
+          <span class="vc-done-label">شاهدت:</span>
+          <div class="vc-stepper">
+            <button class="vc-btn vc-btn-minus" onclick="setDone(&#39;ch2&#39;,0-1)">−</button>
+            <span class="vc-num" id="vcn-ch2">0</span>
+            <button class="vc-btn vc-btn-plus" onclick="setDone(&#39;ch2&#39;,0+1)">+</button>
+          </div>
+          <span style="font-size:.85rem;color:var(--text2);">/ <span id="vct2-ch2">6</span></span>
+        </div>
+        <div class="done-check " id="dchk-ch2" onclick="toggleDone(&#39;ch2&#39;)" title="خلص الـ Playlist كلها">
+          <i class="fas fa-check"></i>
+        </div>
+      </div>
+      <div class="vc-bar-wrap">
+        <div class="vc-bar-track">
+          <div class="vc-bar-fill" id="vcbf-ch2" style="width:0%;background:#FF4D6D"></div>
+        </div>
+        <div class="vc-bar-info">
+          <span>0</span>
+          <span class="vc-pct" id="vcpct-ch2" style="color:#FF4D6D">0%</span>
+          <span id="vctot-ch2">6</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pl-item" id="pli-ch3">
+    <div class="pl-head">
+      <div class="pl-icon">📋</div>
+      <div class="pl-title">الباب الثالث</div>
+      <a class="pl-link" href="https://youtube.com/playlist?list=PLc-mYJSeHfxBOaXjKdw9PbdBZyWuJr7we&amp;si=8bTDEecs0Ohmo1Zh" target="_blank" rel="noopener">
+        <i class="fab fa-youtube"></i> فتح Playlist
+      </a>
+    </div>
+    <div class="vcounter">
+      <div class="vc-row">
+        <div class="vc-total-wrap">
+          <span class="vc-total-label">إجمالي الفيديوهات:</span>
+          <input class="vc-total-inp" id="vct-ch3" type="number" min="1" max="500" value="5" onchange="setTotal(&#39;ch3&#39;,parseInt(this.value)||1)" title="اكتب عدد الفيديوهات في الـ Playlist">
+        </div>
+        <div class="vc-done-wrap">
+          <span class="vc-done-label">شاهدت:</span>
+          <div class="vc-stepper">
+            <button class="vc-btn vc-btn-minus" onclick="setDone(&#39;ch3&#39;,0-1)">−</button>
+            <span class="vc-num" id="vcn-ch3">0</span>
+            <button class="vc-btn vc-btn-plus" onclick="setDone(&#39;ch3&#39;,0+1)">+</button>
+          </div>
+          <span style="font-size:.85rem;color:var(--text2);">/ <span id="vct2-ch3">5</span></span>
+        </div>
+        <div class="done-check " id="dchk-ch3" onclick="toggleDone(&#39;ch3&#39;)" title="خلص الـ Playlist كلها">
+          <i class="fas fa-check"></i>
+        </div>
+      </div>
+      <div class="vc-bar-wrap">
+        <div class="vc-bar-track">
+          <div class="vc-bar-fill" id="vcbf-ch3" style="width:0%;background:#FF4D6D"></div>
+        </div>
+        <div class="vc-bar-info">
+          <span>0</span>
+          <span class="vc-pct" id="vcpct-ch3" style="color:#FF4D6D">0%</span>
+          <span id="vctot-ch3">5</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pl-item" id="pli-ch4">
+    <div class="pl-head">
+      <div class="pl-icon">📋</div>
+      <div class="pl-title">الباب الرابع</div>
+      <a class="pl-link" href="https://youtube.com/playlist?list=PLpwfvs6zHOzFs3zJ2uc2s--5DjcxREGkG&amp;si=4DHCTDEVuz1FvJD0" target="_blank" rel="noopener">
+        <i class="fab fa-youtube"></i> فتح Playlist
+      </a>
+    </div>
+    <div class="vcounter">
+      <div class="vc-row">
+        <div class="vc-total-wrap">
+          <span class="vc-total-label">إجمالي الفيديوهات:</span>
+          <input class="vc-total-inp" id="vct-ch4" type="number" min="1" max="500" value="7" onchange="setTotal(&#39;ch4&#39;,parseInt(this.value)||1)" title="اكتب عدد الفيديوهات في الـ Playlist">
+        </div>
+        <div class="vc-done-wrap">
+          <span class="vc-done-label">شاهدت:</span>
+          <div class="vc-stepper">
+            <button class="vc-btn vc-btn-minus" onclick="setDone(&#39;ch4&#39;,0-1)">−</button>
+            <span class="vc-num" id="vcn-ch4">0</span>
+            <button class="vc-btn vc-btn-plus" onclick="setDone(&#39;ch4&#39;,0+1)">+</button>
+          </div>
+          <span style="font-size:.85rem;color:var(--text2);">/ <span id="vct2-ch4">7</span></span>
+        </div>
+        <div class="done-check " id="dchk-ch4" onclick="toggleDone(&#39;ch4&#39;)" title="خلص الـ Playlist كلها">
+          <i class="fas fa-check"></i>
+        </div>
+      </div>
+      <div class="vc-bar-wrap">
+        <div class="vc-bar-track">
+          <div class="vc-bar-fill" id="vcbf-ch4" style="width:0%;background:#FF4D6D"></div>
+        </div>
+        <div class="vc-bar-info">
+          <span>0</span>
+          <span class="vc-pct" id="vcpct-ch4" style="color:#FF4D6D">0%</span>
+          <span id="vctot-ch4">7</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pl-item" id="pli-ch5">
+    <div class="pl-head">
+      <div class="pl-icon">📋</div>
+      <div class="pl-title">الباب الخامس (عضوية)</div>
+      <a class="pl-link" href="https://youtube.com/playlist?list=PLw_H0am4jYE6fABLuWH-FJzxrIPtF_6HB&amp;si=j_YXKqKmwzZN48V_" target="_blank" rel="noopener">
+        <i class="fab fa-youtube"></i> فتح Playlist
+      </a>
+    </div>
+    <div class="vcounter">
+      <div class="vc-row">
+        <div class="vc-total-wrap">
+          <span class="vc-total-label">إجمالي الفيديوهات:</span>
+          <input class="vc-total-inp" id="vct-ch5" type="number" min="1" max="500" value="6" onchange="setTotal(&#39;ch5&#39;,parseInt(this.value)||1)" title="اكتب عدد الفيديوهات في الـ Playlist">
+        </div>
+        <div class="vc-done-wrap">
+          <span class="vc-done-label">شاهدت:</span>
+          <div class="vc-stepper">
+            <button class="vc-btn vc-btn-minus" onclick="setDone(&#39;ch5&#39;,0-1)">−</button>
+            <span class="vc-num" id="vcn-ch5">0</span>
+            <button class="vc-btn vc-btn-plus" onclick="setDone(&#39;ch5&#39;,0+1)">+</button>
+          </div>
+          <span style="font-size:.85rem;color:var(--text2);">/ <span id="vct2-ch5">6</span></span>
+        </div>
+        <div class="done-check " id="dchk-ch5" onclick="toggleDone(&#39;ch5&#39;)" title="خلص الـ Playlist كلها">
+          <i class="fas fa-check"></i>
+        </div>
+      </div>
+      <div class="vc-bar-wrap">
+        <div class="vc-bar-track">
+          <div class="vc-bar-fill" id="vcbf-ch5" style="width:0%;background:#FF4D6D"></div>
+        </div>
+        <div class="vc-bar-info">
+          <span>0</span>
+          <span class="vc-pct" id="vcpct-ch5" style="color:#FF4D6D">0%</span>
+          <span id="vctot-ch5">6</span>
+        </div>
+      </div>
+    </div>
+  </div>
+      </div>
+    </div><div class="scard" id="scard-biology">
+      <div class="scard-head" onclick="toggleCard(&#39;biology&#39;)">
+        <div class="sicon" style="background:rgba(6,214,160,0.13)">🌿</div>
+        <div class="sinfo">
+          <div class="sname">الأحياء</div>
+          <div class="steacher">👨‍🏫 محمد صالح</div>
+        </div>
+        <div class="sprogress">
+          <div class="smbar"><div class="smfill" id="smf-biology" style="width:0%;background:#06D6A0"></div></div>
+          <div class="spct" id="spct-biology" style="color:#06D6A0">0%</div>
+        </div>
+        <div class="schev"><i class="fas fa-chevron-down"></i></div>
+      </div>
+      <div class="scard-body">
+        
+  <div class="pl-item" id="pli-bio1">
+    <div class="pl-head">
+      <div class="pl-icon">📋</div>
+      <div class="pl-title">Playlist الأحياء الكاملة</div>
+      <a class="pl-link" href="https://youtube.com/playlist?list=PLrfUbqHkYDah6joGgvCVx3-BAY-ciIzbV&amp;si=l5goKkcbT5quRRhr" target="_blank" rel="noopener">
+        <i class="fab fa-youtube"></i> فتح Playlist
+      </a>
+    </div>
+    <div class="vcounter">
+      <div class="vc-row">
+        <div class="vc-total-wrap">
+          <span class="vc-total-label">إجمالي الفيديوهات:</span>
+          <input class="vc-total-inp" id="vct-bio1" type="number" min="1" max="500" value="50" onchange="setTotal(&#39;bio1&#39;,parseInt(this.value)||1)" title="اكتب عدد الفيديوهات في الـ Playlist">
+        </div>
+        <div class="vc-done-wrap">
+          <span class="vc-done-label">شاهدت:</span>
+          <div class="vc-stepper">
+            <button class="vc-btn vc-btn-minus" onclick="setDone(&#39;bio1&#39;,0-1)">−</button>
+            <span class="vc-num" id="vcn-bio1">0</span>
+            <button class="vc-btn vc-btn-plus" onclick="setDone(&#39;bio1&#39;,0+1)">+</button>
+          </div>
+          <span style="font-size:.85rem;color:var(--text2);">/ <span id="vct2-bio1">50</span></span>
+        </div>
+        <div class="done-check " id="dchk-bio1" onclick="toggleDone(&#39;bio1&#39;)" title="خلص الـ Playlist كلها">
+          <i class="fas fa-check"></i>
+        </div>
+      </div>
+      <div class="vc-bar-wrap">
+        <div class="vc-bar-track">
+          <div class="vc-bar-fill" id="vcbf-bio1" style="width:0%;background:#06D6A0"></div>
+        </div>
+        <div class="vc-bar-info">
+          <span>0</span>
+          <span class="vc-pct" id="vcpct-bio1" style="color:#06D6A0">0%</span>
+          <span id="vctot-bio1">50</span>
+        </div>
+      </div>
+    </div>
+  </div>
+      </div>
+    </div><div class="scard" id="scard-geology">
+      <div class="scard-head" onclick="toggleCard(&#39;geology&#39;)">
+        <div class="sicon" style="background:rgba(255,209,102,0.12)">🪨</div>
+        <div class="sinfo">
+          <div class="sname">الجيولوجيا</div>
+          <div class="steacher">👨‍🏫 محمد صالح</div>
+        </div>
+        <div class="sprogress">
+          <div class="smbar"><div class="smfill" id="smf-geology" style="width:0%;background:#FFD166"></div></div>
+          <div class="spct" id="spct-geology" style="color:#FFD166">0%</div>
+        </div>
+        <div class="schev"><i class="fas fa-chevron-down"></i></div>
+      </div>
+      <div class="scard-body">
+        
+  <div class="pl-item" id="pli-geo1">
+    <div class="pl-head">
+      <div class="pl-icon">📋</div>
+      <div class="pl-title">Playlist الجيولوجيا الكاملة</div>
+      <a class="pl-link" href="https://youtube.com/playlist?list=PLrfUbqHkYDaibOtUycA5gTRjAKteKkoYy&amp;si=4fNA90nx151nfUiS" target="_blank" rel="noopener">
+        <i class="fab fa-youtube"></i> فتح Playlist
+      </a>
+    </div>
+    <div class="vcounter">
+      <div class="vc-row">
+        <div class="vc-total-wrap">
+          <span class="vc-total-label">إجمالي الفيديوهات:</span>
+          <input class="vc-total-inp" id="vct-geo1" type="number" min="1" max="500" value="21" onchange="setTotal(&#39;geo1&#39;,parseInt(this.value)||1)" title="اكتب عدد الفيديوهات في الـ Playlist">
+        </div>
+        <div class="vc-done-wrap">
+          <span class="vc-done-label">شاهدت:</span>
+          <div class="vc-stepper">
+            <button class="vc-btn vc-btn-minus" onclick="setDone(&#39;geo1&#39;,0-1)">−</button>
+            <span class="vc-num" id="vcn-geo1">0</span>
+            <button class="vc-btn vc-btn-plus" onclick="setDone(&#39;geo1&#39;,0+1)">+</button>
+          </div>
+          <span style="font-size:.85rem;color:var(--text2);">/ <span id="vct2-geo1">21</span></span>
+        </div>
+        <div class="done-check " id="dchk-geo1" onclick="toggleDone(&#39;geo1&#39;)" title="خلص الـ Playlist كلها">
+          <i class="fas fa-check"></i>
+        </div>
+      </div>
+      <div class="vc-bar-wrap">
+        <div class="vc-bar-track">
+          <div class="vc-bar-fill" id="vcbf-geo1" style="width:0%;background:#FFD166"></div>
+        </div>
+        <div class="vc-bar-info">
+          <span>0</span>
+          <span class="vc-pct" id="vcpct-geo1" style="color:#FFD166">0%</span>
+          <span id="vctot-geo1">21</span>
+        </div>
+      </div>
+    </div>
+  </div>
+      </div>
+    </div><div class="scard" id="scard-arabic">
+      <div class="scard-head" onclick="toggleCard(&#39;arabic&#39;)">
+        <div class="sicon" style="background:rgba(255,140,66,0.12)">📖</div>
+        <div class="sinfo">
+          <div class="sname">العربي والتربية الإسلامية</div>
+          <div class="steacher">👨‍🏫 محمد صلاح</div>
+        </div>
+        <div class="sprogress">
+          <div class="smbar"><div class="smfill" id="smf-arabic" style="width:0%;background:#FF8C42"></div></div>
+          <div class="spct" id="spct-arabic" style="color:#FF8C42">0%</div>
+        </div>
+        <div class="schev"><i class="fas fa-chevron-down"></i></div>
+      </div>
+      <div class="scard-body">
+        
+  <div class="pl-item" id="pli-ar1">
+    <div class="pl-head">
+      <div class="pl-icon">📋</div>
+      <div class="pl-title">مراجعات عربي وتربية إسلامية - كاملة</div>
+      <a class="pl-link" href="https://youtube.com/playlist?list=PLiHRnPC3do8Vqf1FA5YI6urR8DaYTPOyM&amp;si=EgauTQnawbOVHKOw" target="_blank" rel="noopener">
+        <i class="fab fa-youtube"></i> فتح Playlist
+      </a>
+    </div>
+    <div class="vcounter">
+      <div class="vc-row">
+        <div class="vc-total-wrap">
+          <span class="vc-total-label">إجمالي الفيديوهات:</span>
+          <input class="vc-total-inp" id="vct-ar1" type="number" min="1" max="500" value="12" onchange="setTotal(&#39;ar1&#39;,parseInt(this.value)||1)" title="اكتب عدد الفيديوهات في الـ Playlist">
+        </div>
+        <div class="vc-done-wrap">
+          <span class="vc-done-label">شاهدت:</span>
+          <div class="vc-stepper">
+            <button class="vc-btn vc-btn-minus" onclick="setDone(&#39;ar1&#39;,0-1)">−</button>
+            <span class="vc-num" id="vcn-ar1">0</span>
+            <button class="vc-btn vc-btn-plus" onclick="setDone(&#39;ar1&#39;,0+1)">+</button>
+          </div>
+          <span style="font-size:.85rem;color:var(--text2);">/ <span id="vct2-ar1">12</span></span>
+        </div>
+        <div class="done-check " id="dchk-ar1" onclick="toggleDone(&#39;ar1&#39;)" title="خلص الـ Playlist كلها">
+          <i class="fas fa-check"></i>
+        </div>
+      </div>
+      <div class="vc-bar-wrap">
+        <div class="vc-bar-track">
+          <div class="vc-bar-fill" id="vcbf-ar1" style="width:0%;background:#FF8C42"></div>
+        </div>
+        <div class="vc-bar-info">
+          <span>0</span>
+          <span class="vc-pct" id="vcpct-ar1" style="color:#FF8C42">0%</span>
+          <span id="vctot-ar1">12</span>
+        </div>
+      </div>
+    </div>
+  </div>
+      </div>
+    </div><div class="scard" id="scard-english">
+      <div class="scard-head" onclick="toggleCard(&#39;english&#39;)">
+        <div class="sicon" style="background:rgba(78,205,196,0.12)">🇬🇧</div>
+        <div class="sinfo">
+          <div class="sname">اللغة الإنجليزية</div>
+          <div class="steacher">👨‍🏫 محمد أيمن</div>
+        </div>
+        <div class="sprogress">
+          <div class="smbar"><div class="smfill" id="smf-english" style="width:0%;background:#4ECDC4"></div></div>
+          <div class="spct" id="spct-english" style="color:#4ECDC4">0%</div>
+        </div>
+        <div class="schev"><i class="fas fa-chevron-down"></i></div>
+      </div>
+      <div class="scard-body">
+        
+  <div class="pl-item" id="pli-en1">
+    <div class="pl-head">
+      <div class="pl-icon">📋</div>
+      <div class="pl-title">المراجعات النهائية - كاملة</div>
+      <a class="pl-link" href="https://youtube.com/playlist?list=PLemPsKnFIn6UD1kLHz7JO73hG6M_f1_Fw&amp;si=nDPFaNfM8Eq5S-Ss" target="_blank" rel="noopener">
+        <i class="fab fa-youtube"></i> فتح Playlist
+      </a>
+    </div>
+    <div class="vcounter">
+      <div class="vc-row">
+        <div class="vc-total-wrap">
+          <span class="vc-total-label">إجمالي الفيديوهات:</span>
+          <input class="vc-total-inp" id="vct-en1" type="number" min="1" max="500" value="9" onchange="setTotal(&#39;en1&#39;,parseInt(this.value)||1)" title="اكتب عدد الفيديوهات في الـ Playlist">
+        </div>
+        <div class="vc-done-wrap">
+          <span class="vc-done-label">شاهدت:</span>
+          <div class="vc-stepper">
+            <button class="vc-btn vc-btn-minus" onclick="setDone(&#39;en1&#39;,0-1)">−</button>
+            <span class="vc-num" id="vcn-en1">0</span>
+            <button class="vc-btn vc-btn-plus" onclick="setDone(&#39;en1&#39;,0+1)">+</button>
+          </div>
+          <span style="font-size:.85rem;color:var(--text2);">/ <span id="vct2-en1">9</span></span>
+        </div>
+        <div class="done-check " id="dchk-en1" onclick="toggleDone(&#39;en1&#39;)" title="خلص الـ Playlist كلها">
+          <i class="fas fa-check"></i>
+        </div>
+      </div>
+      <div class="vc-bar-wrap">
+        <div class="vc-bar-track">
+          <div class="vc-bar-fill" id="vcbf-en1" style="width:0%;background:#4ECDC4"></div>
+        </div>
+        <div class="vc-bar-info">
+          <span>0</span>
+          <span class="vc-pct" id="vcpct-en1" style="color:#4ECDC4">0%</span>
+          <span id="vctot-en1">9</span>
+        </div>
+      </div>
+    </div>
+  </div>
+      </div>
+    </div><div class="scard" id="scard-french">
+      <div class="scard-head" onclick="toggleCard(&#39;french&#39;)">
+        <div class="sicon" style="background:rgba(199,125,255,0.12)">🇫🇷</div>
+        <div class="sinfo">
+          <div class="sname">اللغة الفرنسية</div>
+          <div class="steacher">👨‍🏫 تأسيس + شرح المنهج</div>
+        </div>
+        <div class="sprogress">
+          <div class="smbar"><div class="smfill" id="smf-french" style="width:0%;background:#C77DFF"></div></div>
+          <div class="spct" id="spct-french" style="color:#C77DFF">0%</div>
+        </div>
+        <div class="schev"><i class="fas fa-chevron-down"></i></div>
+      </div>
+      <div class="scard-body">
+        
+  <div class="pl-item" id="pli-fr1">
+    <div class="pl-head">
+      <div class="pl-icon">📋</div>
+      <div class="pl-title">تأسيس + شرح الدروس</div>
+      <a class="pl-link" href="https://youtube.com/playlist?list=PLRxPhNijeJnCthAM-g9ajJ1gymEI1xHYc&amp;si=BYB5N01LpnRR1EY-" target="_blank" rel="noopener">
+        <i class="fab fa-youtube"></i> فتح Playlist
+      </a>
+    </div>
+    <div class="vcounter">
+      <div class="vc-row">
+        <div class="vc-total-wrap">
+          <span class="vc-total-label">إجمالي الفيديوهات:</span>
+          <input class="vc-total-inp" id="vct-fr1" type="number" min="1" max="500" value="4" onchange="setTotal(&#39;fr1&#39;,parseInt(this.value)||1)" title="اكتب عدد الفيديوهات في الـ Playlist">
+        </div>
+        <div class="vc-done-wrap">
+          <span class="vc-done-label">شاهدت:</span>
+          <div class="vc-stepper">
+            <button class="vc-btn vc-btn-minus" onclick="setDone(&#39;fr1&#39;,0-1)">−</button>
+            <span class="vc-num" id="vcn-fr1">0</span>
+            <button class="vc-btn vc-btn-plus" onclick="setDone(&#39;fr1&#39;,0+1)">+</button>
+          </div>
+          <span style="font-size:.85rem;color:var(--text2);">/ <span id="vct2-fr1">4</span></span>
+        </div>
+        <div class="done-check " id="dchk-fr1" onclick="toggleDone(&#39;fr1&#39;)" title="خلص الـ Playlist كلها">
+          <i class="fas fa-check"></i>
+        </div>
+      </div>
+      <div class="vc-bar-wrap">
+        <div class="vc-bar-track">
+          <div class="vc-bar-fill" id="vcbf-fr1" style="width:0%;background:#C77DFF"></div>
+        </div>
+        <div class="vc-bar-info">
+          <span>0</span>
+          <span class="vc-pct" id="vcpct-fr1" style="color:#C77DFF">0%</span>
+          <span id="vctot-fr1">4</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pl-item" id="pli-fr2">
+    <div class="pl-head">
+      <div class="pl-icon">📋</div>
+      <div class="pl-title">المنهج كامل</div>
+      <a class="pl-link" href="https://youtube.com/playlist?list=PLRxPhNijeJnC99ufzm2uSqWcxlLkBR2fR&amp;si=Ltk4NkEQWD65H2fg" target="_blank" rel="noopener">
+        <i class="fab fa-youtube"></i> فتح Playlist
+      </a>
+    </div>
+    <div class="vcounter">
+      <div class="vc-row">
+        <div class="vc-total-wrap">
+          <span class="vc-total-label">إجمالي الفيديوهات:</span>
+          <input class="vc-total-inp" id="vct-fr2" type="number" min="1" max="500" value="24" onchange="setTotal(&#39;fr2&#39;,parseInt(this.value)||1)" title="اكتب عدد الفيديوهات في الـ Playlist">
+        </div>
+        <div class="vc-done-wrap">
+          <span class="vc-done-label">شاهدت:</span>
+          <div class="vc-stepper">
+            <button class="vc-btn vc-btn-minus" onclick="setDone(&#39;fr2&#39;,0-1)">−</button>
+            <span class="vc-num" id="vcn-fr2">0</span>
+            <button class="vc-btn vc-btn-plus" onclick="setDone(&#39;fr2&#39;,0+1)">+</button>
+          </div>
+          <span style="font-size:.85rem;color:var(--text2);">/ <span id="vct2-fr2">24</span></span>
+        </div>
+        <div class="done-check " id="dchk-fr2" onclick="toggleDone(&#39;fr2&#39;)" title="خلص الـ Playlist كلها">
+          <i class="fas fa-check"></i>
+        </div>
+      </div>
+      <div class="vc-bar-wrap">
+        <div class="vc-bar-track">
+          <div class="vc-bar-fill" id="vcbf-fr2" style="width:0%;background:#C77DFF"></div>
+        </div>
+        <div class="vc-bar-info">
+          <span>0</span>
+          <span class="vc-pct" id="vcpct-fr2" style="color:#C77DFF">0%</span>
+          <span id="vctot-fr2">24</span>
+        </div>
+      </div>
+    </div>
+  </div>
+      </div>
+    </div></div>
+
+    <!-- DAILY PANEL -->
+    <div class="panel" id="panel-daily">
+      <div class="daily-hero">
+        <h3 style="margin-bottom:.9rem;font-size:1rem;">📅 مهامك اليوم</h3>
+        <div class="daily-stats">
+          <div class="dstat"><div class="dstat-val" id="d-day">1</div><div class="dstat-lbl">اليوم</div></div>
+          <div class="dstat"><div class="dstat-val" id="d-left">30</div><div class="dstat-lbl">يوم متبقي</div></div>
+          <div class="dstat"><div class="dstat-val" id="d-need">7</div><div class="dstat-lbl">فيديو/يوم</div></div>
+          <div class="dstat"><div class="dstat-val" id="d-done">0</div><div class="dstat-lbl">أنجزت</div></div>
+        </div>
+        <ul class="task-list" id="task-list"></ul>
+      </div>
+      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:1.2rem;">
+        <h3 style="font-size:.95rem;margin-bottom:.9rem;color:var(--text2);">📋 كل الفيديوهات المتبقية</h3>
+        <ul class="task-list" id="remaining-list" style="max-height:450px;overflow-y:auto;"></ul>
+      </div>
+    </div>
+
+    <!-- BADGES PANEL -->
+    <div class="panel" id="panel-badges">
+      <div class="stats-grid" id="stats-grid">
+    <div class="sstat"><div class="sstat-val" style="color:var(--green)">0</div><div class="sstat-lbl">فيديو مكتمل</div></div>
+    <div class="sstat"><div class="sstat-val" style="color:var(--p)">0%</div><div class="sstat-lbl">من المنهج</div></div>
+    <div class="sstat"><div class="sstat-val" style="color:var(--yellow)">0</div><div class="sstat-lbl">نقطة XP</div></div>
+    <div class="sstat"><div class="sstat-val" style="color:var(--pink)">1</div><div class="sstat-lbl">يوم متتالي</div></div>
+  </div>
+      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:1.2rem;margin-bottom:1rem;">
+        <div style="font-size:.9rem;font-weight:700;color:var(--text2);margin-bottom:.9rem;">🏅 معالم التقدم</div>
+        <div class="milestone-list" id="milestone-list">
+    <div class="ms-row">
+      <div class="ms-dot hit"></div>
+      <div class="ms-txt hit">بدأت الرحلة 🚀 ✅</div>
+    </div>
+    <div class="ms-row">
+      <div class="ms-dot "></div>
+      <div class="ms-txt ">10% </div>
+    </div>
+    <div class="ms-row">
+      <div class="ms-dot "></div>
+      <div class="ms-txt ">25% </div>
+    </div>
+    <div class="ms-row">
+      <div class="ms-dot "></div>
+      <div class="ms-txt ">50% </div>
+    </div>
+    <div class="ms-row">
+      <div class="ms-dot "></div>
+      <div class="ms-txt ">75% </div>
+    </div>
+    <div class="ms-row">
+      <div class="ms-dot "></div>
+      <div class="ms-txt ">90% </div>
+    </div>
+    <div class="ms-row">
+      <div class="ms-dot "></div>
+      <div class="ms-txt ">🏆 أنهيت المنهج كله! </div>
+    </div></div>
+      </div>
+      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:1.2rem;">
+        <div style="font-size:.9rem;font-weight:700;color:var(--text2);margin-bottom:.9rem;">🎖️ شاراتي</div>
+        <div class="badges-grid" id="badges-grid"><div class="badge-chip popped" style="border-color:#7C6EFA;color:#7C6EFA;background:#7C6EFA18" title="تم فتحها">
+      🚀 أول خطوة
+    </div><div class="badge-chip popped" style="border-color:#4ECDC4;color:#4ECDC4;background:#4ECDC418" title="تم فتحها">
+      🎯 عشرة فيديوهات
+    </div><div class="badge-chip locked" style="border-color:#7C6EFA;color:#7C6EFA;background:#7C6EFA18" title="لم تفتح بعد">
+      ⚛️ نجم الفيزياء
+    </div><div class="badge-chip locked" style="border-color:#FF4D6D;color:#FF4D6D;background:#FF4D6D18" title="لم تفتح بعد">
+      🧪 كيميائي بارع
+    </div><div class="badge-chip locked" style="border-color:#06D6A0;color:#06D6A0;background:#06D6A018" title="لم تفتح بعد">
+      🌿 عالم أحياء
+    </div><div class="badge-chip locked" style="border-color:#FFD166;color:#FFD166;background:#FFD16618" title="لم تفتح بعد">
+      🪨 مستكشف الأرض
+    </div><div class="badge-chip locked" style="border-color:#4ECDC4;color:#4ECDC4;background:#4ECDC418" title="لم تفتح بعد">
+      🌓 نصف المشوار
+    </div><div class="badge-chip locked" style="border-color:#FFD166;color:#FFD166;background:#FFD16618" title="لم تفتح بعد">
+      🏆 بطل الثانوية
+    </div><div class="badge-chip locked" style="border-color:#C77DFF;color:#C77DFF;background:#C77DFF18" title="لم تفتح بعد">
+      🌍 متعدد اللغات
+    </div></div>
+      </div>
+    </div>
+
+    <!-- SETTINGS PANEL -->
+    <div class="panel" id="panel-settings">
+      <div class="settings-block">
+        <h3>👤 بياناتي</h3>
+        <p style="font-size:.88rem;color:var(--text2);margin-bottom:.9rem;">
+          الاسم: <strong id="s-name-disp" style="color:var(--text)">مازن وائل</strong> &nbsp;|&nbsp;
+          الخطة: <strong id="s-plan-disp" style="color:var(--p)">30</strong> يوم
+        </p>
+        <div class="row-btns">
+          <button class="sbtn" onclick="changeName()"><i class="fas fa-user-edit"></i> تغيير الاسم</button>
+          <button class="sbtn" onclick="goScreen(&#39;s-plan&#39;)"><i class="fas fa-calendar"></i> تغيير الخطة</button>
+        </div>
+      </div>
+      <div class="settings-block">
+        <h3>🔁 إعادة تعيين</h3>
+        <p style="font-size:.85rem;color:var(--text2);margin-bottom:.9rem;">تحذير: سيتم حذف كل تقدمك نهائيًا.</p>
+        <div class="row-btns">
+          <button class="sbtn sbtn-danger" onclick="resetProgress()"><i class="fas fa-undo"></i> إعادة تعيين التقدم فقط</button>
+          <button class="sbtn sbtn-danger" onclick="resetAll()"><i class="fas fa-trash"></i> حذف كل شيء</button>
+        </div>
+      </div>
+      <div class="settings-block">
+        <h3>ℹ️ عن المنصة</h3>
+        <div class="credit-box">
+          صُممت وطُورت هذه المنصة خصيصًا لـ <strong>الطالب مازن وائل</strong> 🎓<br>
+          الصف الثالث الثانوي · شعبة علمي علوم<br>
+          المحتوى من قنوات يوتيوب لأفضل المدرسين 📺<br>
+          يتم حفظ تقدمك تلقائيًا في المتصفح ولن يضيع 💾
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- TOASTS -->
+<div class="toasts" id="toasts"></div>
+
+<script>
+/* ========================================================
+   DATA — كل المواد والـ playlists
+   ======================================================== */
+const SUBJECTS = [
+  {
+    id:'physics', name:'الفيزياء', teacher:'محمود مجدي',
+    icon:'⚛️', color:'#7C6EFA', bg:'rgba(124,110,250,0.15)',
+    playlists:[
+      {id:'ph1', title:'الفصل الأول',   url:'https://youtube.com/playlist?list=PLw_H0am4jYE5nU__ftlW5Ye4E8t3dQ8qp&si=spNjPZX6PrtqFNP3', defaultTotal:9},
+      {id:'ph2', title:'الفصل الثاني',  url:'https://youtube.com/playlist?list=PLWmi15ZJnfppxTnqTOWV6NRlstYyAmIAN&si=mcexajG0ykJ3qsmV', defaultTotal:7},
+      {id:'ph3', title:'الفصل الثالث',  url:'https://youtube.com/playlist?list=PLWmi15ZJnfpoD2ziiLwNgRxyGdIW-fBxs&si=CKtDAoAx9hjGoqBU', defaultTotal:6},
+      {id:'ph4', title:'الفصل الرابع',  url:'https://youtube.com/playlist?list=PLWmi15ZJnfpp3HwpXFJMaYfoLEK4KsXVn&si=AzBpwiqZehYTflNG', defaultTotal:3},
+      {id:'ph5', title:'الفصل الخامس',  url:'https://youtube.com/playlist?list=PLWmi15ZJnfpqyAyc2gtE6F7Gw4FVZPLIp&si=6vS0J4ZlheopaayE', defaultTotal:3},
+      {id:'ph6', title:'الفصل السادس',  url:'https://youtube.com/playlist?list=PLWmi15ZJnfpqKYPkEIW6ynL-9YDS2mDxz&si=QpF91Zu2R_BQt_Kn', defaultTotal:2},
+      {id:'ph7', title:'الفصل السابع',  url:'https://youtu.be/Oh7kMch7MTs?si=rjKua1Pa0i15WIWW', defaultTotal:1},
+      {id:'ph8', title:'الفصل الثامن',  url:'https://youtube.com/playlist?list=PLT0Ufn7ae5RzIvk_hnTU4NsM6w7VE9v3W&si=k3DBWnIJVvIJGjrE', defaultTotal:3},
+    ]
+  },
+  {
+    id:'chemistry', name:'الكيمياء', teacher:'خالد صقر',
+    icon:'🧪', color:'#FF4D6D', bg:'rgba(255,77,109,0.13)',
+    playlists:[
+      {id:'ch1', title:'الباب الأول',          url:'https://youtube.com/playlist?list=PLHWmdkzUrAkiYstlJ4YoCSj_Ra8DNp8CR&si=0nYgiiaU0gEbZG9G', defaultTotal:6},
+      {id:'ch2', title:'الباب الثاني',         url:'https://youtube.com/playlist?list=PLc-mYJSeHfxDBMAB2OcVOj8TwU7iwxqEz&si=j78MrV2zi7jpOr0I', defaultTotal:6},
+      {id:'ch3', title:'الباب الثالث',         url:'https://youtube.com/playlist?list=PLc-mYJSeHfxBOaXjKdw9PbdBZyWuJr7we&si=8bTDEecs0Ohmo1Zh', defaultTotal:5},
+      {id:'ch4', title:'الباب الرابع',         url:'https://youtube.com/playlist?list=PLpwfvs6zHOzFs3zJ2uc2s--5DjcxREGkG&si=4DHCTDEVuz1FvJD0', defaultTotal:7},
+      {id:'ch5', title:'الباب الخامس (عضوية)', url:'https://youtube.com/playlist?list=PLw_H0am4jYE6fABLuWH-FJzxrIPtF_6HB&si=j_YXKqKmwzZN48V_', defaultTotal:6},
+    ]
+  },
+  {
+    id:'biology', name:'الأحياء', teacher:'محمد صالح',
+    icon:'🌿', color:'#06D6A0', bg:'rgba(6,214,160,0.13)',
+    playlists:[
+      {id:'bio1', title:'Playlist الأحياء الكاملة', url:'https://youtube.com/playlist?list=PLrfUbqHkYDah6joGgvCVx3-BAY-ciIzbV&si=l5goKkcbT5quRRhr', defaultTotal:23},
+    ]
+  },
+  {
+    id:'geology', name:'الجيولوجيا', teacher:'محمد صالح',
+    icon:'🪨', color:'#FFD166', bg:'rgba(255,209,102,0.12)',
+    playlists:[
+      {id:'geo1', title:'Playlist الجيولوجيا الكاملة', url:'https://youtube.com/playlist?list=PLrfUbqHkYDaibOtUycA5gTRjAKteKkoYy&si=4fNA90nx151nfUiS', defaultTotal:21},
+    ]
+  },
+  {
+    id:'arabic', name:'العربي والتربية الإسلامية', teacher:'محمد صلاح',
+    icon:'📖', color:'#FF8C42', bg:'rgba(255,140,66,0.12)',
+    playlists:[
+      {id:'ar1', title:'مراجعات عربي وتربية إسلامية - كاملة', url:'https://youtube.com/playlist?list=PLiHRnPC3do8Vqf1FA5YI6urR8DaYTPOyM&si=EgauTQnawbOVHKOw', defaultTotal:12},
+    ]
+  },
+  {
+    id:'english', name:'اللغة الإنجليزية', teacher:'محمد أيمن',
+    icon:'🇬🇧', color:'#4ECDC4', bg:'rgba(78,205,196,0.12)',
+    playlists:[
+      {id:'en1', title:'المراجعات النهائية - كاملة', url:'https://youtube.com/playlist?list=PLemPsKnFIn6UD1kLHz7JO73hG6M_f1_Fw&si=nDPFaNfM8Eq5S-Ss', defaultTotal:9},
+    ]
+  },
+  {
+    id:'french', name:'اللغة الفرنسية', teacher:'تأسيس + شرح المنهج',
+    icon:'🇫🇷', color:'#C77DFF', bg:'rgba(199,125,255,0.12)',
+    playlists:[
+      {id:'fr1', title:'تأسيس + شرح الدروس', url:'https://youtube.com/playlist?list=PLRxPhNijeJnCthAM-g9ajJ1gymEI1xHYc&si=BYB5N01LpnRR1EY-', defaultTotal:4},
+      {id:'fr2', title:'المنهج كامل',         url:'https://youtube.com/playlist?list=PLRxPhNijeJnC99ufzm2uSqWcxlLkBR2fR&si=Ltk4NkEQWD65H2fg', defaultTotal:24},
+    ]
+  },
+];
+
+const BADGES_DEF = [
+  {id:'first',     icon:'🚀', label:'أول خطوة',       color:'#7C6EFA', check:s=>s.doneVids>=1},
+  {id:'ten',       icon:'🎯', label:'عشرة فيديوهات',   color:'#4ECDC4', check:s=>s.doneVids>=10},
+  {id:'physics',   icon:'⚛️', label:'نجم الفيزياء',    color:'#7C6EFA', check:s=>s.byId.physics_pct>=100},
+  {id:'chemistry', icon:'🧪', label:'كيميائي بارع',    color:'#FF4D6D', check:s=>s.byId.chemistry_pct>=100},
+  {id:'biology',   icon:'🌿', label:'عالم أحياء',      color:'#06D6A0', check:s=>s.byId.biology_pct>=100},
+  {id:'geology',   icon:'🪨', label:'مستكشف الأرض',   color:'#FFD166', check:s=>s.byId.geology_pct>=100},
+  {id:'half',      icon:'🌓', label:'نصف المشوار',     color:'#4ECDC4', check:s=>s.globalPct>=50},
+  {id:'champion',  icon:'🏆', label:'بطل الثانوية',    color:'#FFD166', check:s=>s.globalPct>=100},
+  {id:'polyglot',  icon:'🌍', label:'متعدد اللغات',    color:'#C77DFF', check:s=>s.byId.english_pct>=100&&s.byId.french_pct>=100},
+];
+
+const DAILY_MSGS = [
+  'كل فيديو تشوفه بتكون أقرب للنجاح ✨',
+  'المذاكرة المنتظمة بتعمل فرق ضخم يا مازن 💪',
+  'ركز اليوم وهتتذكره في قاعة الامتحان 🎯',
+  'خطوة صغيرة كل يوم = نتيجة كبيرة في النهاية 🏆',
+  'إنت أقوى من الكسل! يلا 🚀',
+  'العقل محتاج الراحة، بس بعد ما تذاكر 😄',
+  'اليوم أفضل من أمبارح! استمر 🌟',
+];
+
+/* ========================================================
+   STATE
+   ======================================================== */
+let ST = {
+  name:'', plan:0, startDate:null,
+  // totals[plId] = عدد الفيديوهات الكلي (يحدده المستخدم)
+  totals:{},
+  // done[plId] = عدد الفيديوهات المكتملة
+  done:{},
+  unlockedBadges:[],
+  xp:0, streak:0, lastDate:null,
+};
+
+function load(){
+  const s=localStorage.getItem('mw_state3');
+  if(s){ try{ ST=JSON.parse(s); }catch(e){} }
+}
+function save(){ localStorage.setItem('mw_state3',JSON.stringify(ST)); }
+
+/* helpers */
+function getTotal(plId){
+  const sub=SUBJECTS.flatMap(s=>s.playlists).find(p=>p.id===plId);
+  return ST.totals[plId]||(sub?sub.defaultTotal:1);
+}
+function getDone(plId){ return ST.done[plId]||0; }
+function setDone(plId,v){
+  const t=getTotal(plId);
+  ST.done[plId]=Math.max(0,Math.min(v,t));
+  updateStreak();
+  save();
+  refresh();
+  checkBadges();
+}
+function setTotal(plId,v){
+  ST.totals[plId]=Math.max(1,v||1);
+  // clamp done
+  if((ST.done[plId]||0)>ST.totals[plId]) ST.done[plId]=ST.totals[plId];
+  save();
+  refresh();
+}
+
+/* global stats */
+function calcStats(){
+  let totalVids=0, doneVids=0;
+  const byId={};
+  SUBJECTS.forEach(sub=>{
+    let st=0,sd=0;
+    sub.playlists.forEach(pl=>{
+      const t=getTotal(pl.id), d=getDone(pl.id);
+      totalVids+=t; doneVids+=d; st+=t; sd+=d;
+    });
+    byId[sub.id+'_total']=st;
+    byId[sub.id+'_done']=sd;
+    byId[sub.id+'_pct']=st>0?Math.round(sd/st*100):0;
+  });
+  const globalPct=totalVids>0?Math.round(doneVids/totalVids*100):0;
+  return {totalVids,doneVids,globalPct,byId};
+}
+
+function getDaysLeft(){
+  if(!ST.startDate||!ST.plan) return ST.plan||30;
+  const end=new Date(ST.startDate);
+  end.setDate(end.getDate()+ST.plan);
+  return Math.max(0,Math.ceil((end-new Date())/86400000));
+}
+function getDayNum(){
+  if(!ST.startDate) return 1;
+  const diff=Math.floor((new Date()-new Date(ST.startDate))/86400000);
+  return Math.max(1,diff+1);
+}
+
+function updateStreak(){
+  const today=new Date().toISOString().split('T')[0];
+  if(ST.lastDate===today) return;
+  const yest=new Date(Date.now()-86400000).toISOString().split('T')[0];
+  ST.streak=(ST.lastDate===yest)?(ST.streak||0)+1:1;
+  ST.lastDate=today;
+}
+
+/* ========================================================
+   SCREENS
+   ======================================================== */
+function goScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+/* WELCOME → PLAN */
+let pendingPlan=0;
+function goToPlan(){
+  const n=document.getElementById('inp-name').value.trim();
+  if(!n){toast('⚠️','اكتب اسمك الأول!');return;}
+  ST.name=n; save();
+  goScreen('s-plan');
+}
+function pickPlan(d,el){
+  pendingPlan=d;
+  document.querySelectorAll('.plan-opt').forEach(o=>o.classList.remove('sel'));
+  el.classList.add('sel');
+}
+function confirmPlan(){
+  if(!pendingPlan){toast('⚠️','اختر خطة أولاً');return;}
+  ST.plan=pendingPlan;
+  if(!ST.startDate) ST.startDate=new Date().toISOString().split('T')[0];
+  save();
+  initApp();
+  goScreen('s-app');
+}
+
+/* ========================================================
+   TABS
+   ======================================================== */
+const TABS=['subjects','daily','badges','settings'];
+function switchTab(id){
+  TABS.forEach(t=>{
+    document.getElementById('panel-'+t).classList.toggle('on',t===id);
+  });
+  document.querySelectorAll('.tab').forEach((b,i)=>b.classList.toggle('on',TABS[i]===id));
+  if(id==='daily') renderDaily();
+  if(id==='badges') renderBadges();
+}
+
+
+
+/* ========================================================
+   INIT APP
+   ======================================================== */
+function initApp(){
+  document.getElementById('topbar-name').textContent=ST.name.split(' ')[0];
+  document.getElementById('greet-name').textContent=ST.name;
+  document.getElementById('s-name-disp').textContent=ST.name;
+  document.getElementById('s-plan-disp').textContent=ST.plan;
+  document.getElementById('daily-msg').textContent='· '+DAILY_MSGS[new Date().getDay()%DAILY_MSGS.length];
+  renderSubjects();
+  refresh();
+  setTimeout(()=>toast('👋',`أهلًا ${ST.name.split(' ')[0]}! يلا نشتغل 💪`),600);
+}
+
+/* ========================================================
+   RENDER SUBJECTS
+   ======================================================== */
+function renderSubjects(){
+  const c=document.getElementById('panel-subjects');
+  c.innerHTML='';
+  SUBJECTS.forEach(sub=>{
+    let subT=0,subD=0;
+    sub.playlists.forEach(pl=>{ subT+=getTotal(pl.id); subD+=getDone(pl.id); });
+    const subPct=subT>0?Math.round(subD/subT*100):0;
+    const div=document.createElement('div');
+    div.className='scard';
+    div.id='scard-'+sub.id;
+    div.innerHTML=`
+      <div class="scard-head" onclick="toggleCard('${sub.id}')">
+        <div class="sicon" style="background:${sub.bg}">${sub.icon}</div>
+        <div class="sinfo">
+          <div class="sname">${sub.name}</div>
+          <div class="steacher">👨‍🏫 ${sub.teacher}</div>
+        </div>
+        <div class="sprogress">
+          <div class="smbar"><div class="smfill" id="smf-${sub.id}" style="width:${subPct}%;background:${sub.color}"></div></div>
+          <div class="spct" id="spct-${sub.id}" style="color:${sub.color}">${subPct}%</div>
+        </div>
+        <div class="schev"><i class="fas fa-chevron-down"></i></div>
+      </div>
+      <div class="scard-body">
+        ${sub.playlists.map(pl=>renderPlaylist(pl,sub.color)).join('')}
+      </div>
+    `;
+    c.appendChild(div);
+  });
+}
+
+function renderPlaylist(pl, color){
+  const t=getTotal(pl.id), d=getDone(pl.id);
+  const pct=t>0?Math.round(d/t*100):0;
+  const isDone=(d>=t&&t>0);
+  return `
+  <div class="pl-item" id="pli-${pl.id}">
+    <div class="pl-head">
+      <div class="pl-icon">📋</div>
+      <div class="pl-title">${pl.title}</div>
+      <a class="pl-link" href="${pl.url}" target="_blank" rel="noopener">
+        <i class="fab fa-youtube"></i> فتح Playlist
+      </a>
+    </div>
+    <div class="vcounter">
+      <div class="vc-row">
+        <div class="vc-total-wrap">
+          <span class="vc-total-label">إجمالي الفيديوهات:</span>
+          <input class="vc-total-inp" id="vct-${pl.id}" type="number" min="1" max="500"
+            value="${t}" onchange="setTotal('${pl.id}',parseInt(this.value)||1)"
+            title="اكتب عدد الفيديوهات في الـ Playlist">
+        </div>
+        <div class="vc-done-wrap">
+          <span class="vc-done-label">شاهدت:</span>
+          <div class="vc-stepper">
+            <button class="vc-btn vc-btn-minus" onclick="setDone('${pl.id}',${d}-1)">−</button>
+            <span class="vc-num" id="vcn-${pl.id}">${d}</span>
+            <button class="vc-btn vc-btn-plus" onclick="setDone('${pl.id}',${d}+1)">+</button>
+          </div>
+          <span style="font-size:.85rem;color:var(--text2);">/ <span id="vct2-${pl.id}">${t}</span></span>
+        </div>
+        <div class="done-check ${isDone?'on':''}" id="dchk-${pl.id}"
+          onclick="toggleDone('${pl.id}')" title="خلص الـ Playlist كلها">
+          <i class="fas fa-check"></i>
+        </div>
+      </div>
+      <div class="vc-bar-wrap">
+        <div class="vc-bar-track">
+          <div class="vc-bar-fill" id="vcbf-${pl.id}" style="width:${pct}%;background:${color}"></div>
+        </div>
+        <div class="vc-bar-info">
+          <span>0</span>
+          <span class="vc-pct" id="vcpct-${pl.id}" style="color:${color}">${pct}%</span>
+          <span id="vctot-${pl.id}">${t}</span>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function toggleCard(id){
+  document.getElementById('scard-'+id).classList.toggle('open');
+}
+
+function toggleDone(plId){
+  const t=getTotal(plId), d=getDone(plId);
+  setDone(plId, d>=t ? 0 : t);
+}
+
+/* ========================================================
+   REFRESH UI (after any state change)
+   ======================================================== */
+function refresh(){
+  const st=calcStats();
+  // Global bar
+  document.getElementById('gp-fill').style.width=st.globalPct+'%';
+  document.getElementById('gp-pct').textContent=st.globalPct+'%';
+  document.getElementById('gp-sub').textContent=`${st.doneVids} فيديو مكتمل من أصل ${st.totalVids}`;
+  // XP
+  const xp=st.doneVids*10;
+  ST.xp=xp;
+  const lvl=Math.floor(xp/200)+1;
+  const xpPct=(xp%200)/2;
+  document.getElementById('xp-val').textContent=xp;
+  document.getElementById('xp-fill').style.width=xpPct+'%';
+  document.getElementById('xp-lvl').textContent=lvl;
+  // Pills
+  const dl=getDaysLeft(), dn=getDayNum();
+  document.getElementById('pill-days').innerHTML=`<i class="fas fa-clock"></i> ${dl} يوم متبقي`;
+  document.getElementById('pill-streak').innerHTML=`<i class="fas fa-fire"></i> ${ST.streak||0} يوم`;
+  document.getElementById('d-day').textContent=dn;
+  document.getElementById('d-left').textContent=dl;
+  const rem=st.totalVids-st.doneVids;
+  document.getElementById('d-need').textContent=dl>0?Math.ceil(rem/dl):'∞';
+  document.getElementById('d-done').textContent=st.doneVids;
+  // Update each playlist UI
+  SUBJECTS.forEach(sub=>{
+    let subT=0,subD=0;
+    sub.playlists.forEach(pl=>{
+      const t=getTotal(pl.id), d=getDone(pl.id), pct=t>0?Math.round(d/t*100):0;
+      subT+=t; subD+=d;
+      const n=document.getElementById('vcn-'+pl.id);
+      const bf=document.getElementById('vcbf-'+pl.id);
+      const pp=document.getElementById('vcpct-'+pl.id);
+      const t2=document.getElementById('vct2-'+pl.id);
+      const tl=document.getElementById('vctot-'+pl.id);
+      const ck=document.getElementById('dchk-'+pl.id);
+      const ti=document.getElementById('vct-'+pl.id);
+      if(n) n.textContent=d;
+      if(bf) bf.style.width=pct+'%';
+      if(pp) pp.textContent=pct+'%';
+      if(t2) t2.textContent=t;
+      if(tl) tl.textContent=t;
+      if(ck) ck.classList.toggle('on',d>=t&&t>0);
+      if(ti && ti!==document.activeElement) ti.value=t;
+    });
+    const subPct=subT>0?Math.round(subD/subT*100):0;
+    const sf=document.getElementById('smf-'+sub.id);
+    const sp=document.getElementById('spct-'+sub.id);
+    if(sf) sf.style.width=subPct+'%';
+    if(sp) sp.textContent=subPct+'%';
+  });
+  // Milestone toasts
+  checkMilestones(st.globalPct);
+}
+
+/* ========================================================
+   DAILY TAB
+   ======================================================== */
+function renderDaily(){
+  // Build remaining list
+  const items=[];
+  SUBJECTS.forEach(sub=>{
+    sub.playlists.forEach(pl=>{
+      const d=getDone(pl.id), t=getTotal(pl.id);
+      if(d<t) items.push({sub,pl,done:d,total:t});
+    });
+  });
+  const dl=getDaysLeft();
+  const rem=items.reduce((s,i)=>s+i.total-i.done,0);
+  const perDay=dl>0?Math.ceil(rem/dl):rem;
+  // Today tasks = top items covering perDay videos
+  let quota=perDay;
+  const todayItems=[];
+  for(const it of items){
+    if(quota<=0) break;
+    todayItems.push({...it, watch:Math.min(quota,it.total-it.done)});
+    quota-=(it.total-it.done);
+  }
+  document.getElementById('task-list').innerHTML=todayItems.length
+    ? todayItems.map(it=>`
+        <li class="task-item">
+          <span>${it.sub.icon}</span>
+          <span style="flex:1">${it.sub.name} · ${it.pl.title} — شاهد <strong style="color:var(--green)">${it.watch}</strong> فيديو</span>
+          <a href="${it.pl.url}" target="_blank"><i class="fab fa-youtube"></i> افتح</a>
+        </li>`).join('')
+    : '<li class="task-item">🎉 أنجزت كل الفيديوهات! بطل!</li>';
+
+  document.getElementById('remaining-list').innerHTML=items.length
+    ? items.map(it=>`
+        <li class="task-item">
+          <span>${it.sub.icon}</span>
+          <span style="flex:1">${it.sub.name} · ${it.pl.title} (${it.done}/${it.total})</span>
+          <a href="${it.pl.url}" target="_blank"><i class="fab fa-youtube"></i></a>
+        </li>`).join('')
+    : '<li class="task-item" style="color:var(--green)">🏆 أنجزت المنهج كله يا بطل!</li>';
+}
+
+/* ========================================================
+   BADGES
+   ======================================================== */
+function getStatsForBadges(){
+  const st=calcStats();
+  const byId=st.byId;
+  return {
+    doneVids:st.doneVids,
+    globalPct:st.globalPct,
+    byId:{
+      physics_pct:byId.physics_pct,
+      chemistry_pct:byId.chemistry_pct,
+      biology_pct:byId.biology_pct,
+      geology_pct:byId.geology_pct,
+      english_pct:byId.english_pct,
+      french_pct:byId.french_pct,
+    }
+  };
+}
+
+function checkBadges(){
+  const s=getStatsForBadges();
+  let newOne=false;
+  BADGES_DEF.forEach(b=>{
+    if(!ST.unlockedBadges.includes(b.id)&&b.check(s)){
+      ST.unlockedBadges.push(b.id);
+      newOne=true;
+      setTimeout(()=>{toast(b.icon,`حصلت على شارة "${b.label}"! 🎉`);confetti();},400);
+    }
+  });
+  if(newOne){save();renderBadges();}
+}
+
+function renderBadges(){
+  const st=calcStats();
+  // Stats grid
+  document.getElementById('stats-grid').innerHTML=`
+    <div class="sstat"><div class="sstat-val" style="color:var(--green)">${st.doneVids}</div><div class="sstat-lbl">فيديو مكتمل</div></div>
+    <div class="sstat"><div class="sstat-val" style="color:var(--p)">${st.globalPct}%</div><div class="sstat-lbl">من المنهج</div></div>
+    <div class="sstat"><div class="sstat-val" style="color:var(--yellow)">${ST.xp||0}</div><div class="sstat-lbl">نقطة XP</div></div>
+    <div class="sstat"><div class="sstat-val" style="color:var(--pink)">${ST.streak||0}</div><div class="sstat-lbl">يوم متتالي</div></div>
+  `;
+  // Milestones
+  const ms=[0,10,25,50,75,90,100];
+  document.getElementById('milestone-list').innerHTML=ms.map(m=>`
+    <div class="ms-row">
+      <div class="ms-dot ${st.globalPct>=m?'hit':''}"></div>
+      <div class="ms-txt ${st.globalPct>=m?'hit':''}">${m===0?'بدأت الرحلة 🚀':m===100?'🏆 أنهيت المنهج كله!':m+'%'} ${st.globalPct>=m?'✅':''}</div>
+    </div>`).join('');
+  // Badges
+  const s=getStatsForBadges();
+  document.getElementById('badges-grid').innerHTML=BADGES_DEF.map(b=>{
+    const unlocked=ST.unlockedBadges.includes(b.id);
+    return `<div class="badge-chip ${unlocked?'popped':'locked'}" style="border-color:${b.color};color:${b.color};background:${b.color}18" title="${unlocked?'تم فتحها':'لم تفتح بعد'}">
+      ${b.icon} ${b.label}
+    </div>`;
+  }).join('');
+}
+
+/* ========================================================
+   MILESTONE TOASTS
+   ======================================================== */
+let toastedMs=[];
+function checkMilestones(pct){
+  [25,50,75,100].forEach(m=>{
+    if(pct>=m&&!toastedMs.includes(m)){
+      toastedMs.push(m);
+      const msgs={25:'رائع! ربع المنهج خلص! 💪',50:'نص المنهج! أنت بطل 🔥',75:'ثلاثة أرباع! قريب جداً 💫',100:'أكملت المنهج كله! 🏆 عبقري!'};
+      setTimeout(()=>{toast('🎉',msgs[m]);confetti();},500);
+    }
+  });
+}
+
+/* ========================================================
+   SETTINGS
+   ======================================================== */
+function changeName(){
+  const n=prompt('اكتب اسمك الجديد:','');
+  if(n&&n.trim()){
+    ST.name=n.trim();save();
+    document.getElementById('topbar-name').textContent=ST.name.split(' ')[0];
+    document.getElementById('greet-name').textContent=ST.name;
+    document.getElementById('s-name-disp').textContent=ST.name;
+    toast('✅','تم تغيير الاسم');
+  }
+}
+function resetProgress(){
+  if(!confirm('هتتمسح كل الفيديوهات المكتملة. متأكد؟')) return;
+  ST.done={};ST.xp=0;ST.unlockedBadges=[];ST.streak=0;ST.lastDate=null;
+  save();renderSubjects();refresh();
+  toast('🔁','تم إعادة تعيين التقدم');
+}
+function resetAll(){
+  if(!confirm('هيتمسح كل شيء نهائيًا. متأكد؟')) return;
+  localStorage.removeItem('mw_state3');
+  location.reload();
+}
+
+/* ========================================================
+   TOAST
+   ======================================================== */
+function toast(icon,msg,dur=4000){
+  const tc=document.getElementById('toasts');
+  const t=document.createElement('div');
+  t.className='toast';
+  t.innerHTML=`<span class="t-ico">${icon}</span><span>${msg}</span>`;
+  tc.appendChild(t);
+  setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),380);},dur);
+}
+
+/* ========================================================
+   CONFETTI
+   ======================================================== */
+function confetti(){
+  const cols=['#7C6EFA','#FF4D6D','#06D6A0','#FFD166','#C77DFF','#4ECDC4'];
+  for(let i=0;i<50;i++){
+    const p=document.createElement('div');
+    p.className='conf';
+    p.style.cssText=`left:${Math.random()*100}vw;top:-15px;background:${cols[i%cols.length]};animation-duration:${1.6+Math.random()*1}s;animation-delay:${Math.random()*.6}s;`;
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),3000);
+  }
+}
+
+/* ========================================================
+   BOOT
+   ======================================================== */
+load();
+if(ST.name&&ST.plan){
+  document.getElementById('inp-name').value=ST.name;
+  // Restore plan selection visually doesn't matter, just init
+  initApp();
+  goScreen('s-app');
+} else if(ST.name){
+  document.getElementById('inp-name').value=ST.name;
+  goScreen('s-plan');
+} else {
+  goScreen('s-welcome');
+}
+
+// Enter key shortcuts
+document.getElementById('inp-name').addEventListener('keydown',e=>{if(e.key==='Enter')goToPlan();});
+</script>
+
+
+</body></html>
